@@ -13,6 +13,85 @@ library(vegan)
 library(iNEXT)
 library(ggpubr)
 
+# Several packages (e.g. MASS, attached by multcomp when GLMM.R was run first in the same
+# R session) mask dplyr::select; this keeps the dplyr version.
+select <- dplyr::select
+
+# =============================================================================
+# FIGURE SETTINGS (edit here)
+# =============================================================================
+
+# Size of each figure, in mm (journal column widths: 84 single, 129 medium, 174 double)
+figS1_width     <- 129;  figS1_height     <- 90     # Fig. S1   Hill numbers
+curves_width    <- 129;  curves_height    <- 150    # rarefaction and coverage curves
+boxplots_width  <- 174;  boxplots_height  <- 130    # alpha-diversity boxplots
+
+# Text: family and sizes in points, as they print at final size
+font_family <- "Arial"     # any font installed on your computer
+text_pt     <- 8           # tick labels, legend
+title_pt    <- 9           # axis titles
+
+# Colours and marks
+season_colors <- c(Rainy = "steelblue4", Dry = "cyan3")
+box_alpha     <- 0.7       # transparency of the boxes
+point_size    <- 0.9       # site points in the boxplots
+point_alpha   <- 0.5
+line_mm       <- 0.35      # width of axis and box lines
+curve_line_mm <- 0.5       # rarefaction curves: line width
+curve_point   <- 1.8       # rarefaction curves: symbol size
+
+# Output: one PNG and one SVG per figure
+fig_dir <- "figures"
+png_dpi <- 300
+
+# --- Style and helper functions ---------------------------------------------
+
+if (!font_family %in% systemfonts::system_fonts()$family) {
+  warning("Font '", font_family, "' is not installed; using the default sans font.", call. = FALSE)
+  font_family <- "sans"
+}
+
+theme_beetles <- theme_classic(base_family = font_family, base_size = text_pt) +
+  theme(
+    text             = element_text(family = font_family, colour = "black"),
+    axis.text        = element_text(colour = "black", size = text_pt),
+    axis.title       = element_text(colour = "black", size = title_pt, face = "bold"),
+    axis.title.y     = element_text(margin = margin(r = 4)),
+    axis.title.x     = element_text(margin = margin(t = 4)),
+    axis.line        = element_line(colour = "black", linewidth = line_mm),
+    axis.ticks       = element_line(colour = "black", linewidth = line_mm),
+    panel.grid.major = element_line(colour = "gray95", linewidth = 0.25, linetype = "dashed"),
+    panel.grid.minor = element_blank(),
+    legend.position  = "none",
+    legend.text      = element_text(size = text_pt),
+    legend.title     = element_text(size = title_pt, face = "bold")
+  )
+
+# Save a figure as PNG and SVG in fig_dir, at the given size (mm)
+save_fig <- function(plot, name, width, height) {
+  dir.create(fig_dir, showWarnings = FALSE, recursive = TRUE)
+  ggsave(file.path(fig_dir, paste0(name, ".png")), plot, width = width, height = height,
+         units = "mm", dpi = png_dpi, bg = "white", device = ragg::agg_png)
+  ggsave(file.path(fig_dir, paste0(name, ".svg")), plot, width = width, height = height,
+         units = "mm", bg = "white", device = svglite::svglite)
+}
+
+# ggiNEXT draws thick lines and large symbols meant for big figures; this
+# scales them down for a figure printed at journal size
+# (curve_line_mm and curve_point above).
+shrink_inext <- function(p, line = curve_line_mm, point = curve_point) {
+  for (i in seq_along(p$layers)) {
+    g <- class(p$layers[[i]]$geom)[1]
+    new <- switch(g, GeomLine = line, GeomPoint = point, NULL)
+    if (is.null(new)) next
+    for (nm in c("size", "linewidth")) {
+      if (!is.null(p$layers[[i]]$aes_params[[nm]])) p$layers[[i]]$aes_params[[nm]] <- new
+    }
+  }
+  p
+}
+
+
 # -----------------------------------------------------------------------------
 # 1. Data
 # -----------------------------------------------------------------------------
@@ -73,25 +152,6 @@ alpha_summary <- alpha_df |>
 print(alpha_summary)
 
 # -----------------------------------------------------------------------------
-# 3. Plot theme and colors
-# -----------------------------------------------------------------------------
-
-season_colors <- c(Rainy = "steelblue4", Dry = "cyan3")
-
-theme_beetles <- theme_classic(base_family = "serif", base_size = 16) +
-  theme(
-    axis.text        = element_text(color = "black", size = 14),
-    axis.title       = element_text(color = "black", size = 18, face = "bold"),
-    axis.title.y     = element_text(margin = margin(r = 10)),
-    axis.title.x     = element_text(margin = margin(t = 10)),
-    axis.line        = element_line(color = "black"),
-    panel.grid.major = element_line(color = "gray95", linetype = "dashed"),
-    panel.grid.minor = element_blank(),
-    legend.text      = element_text(size = 14),
-    legend.title     = element_text(size = 16, face = "bold")
-  )
-
-# -----------------------------------------------------------------------------
 # 4. iNEXT — Hill diversity profiles (q0, q1, q2)
 # Inference: non-overlapping 95% CIs indicate significant difference
 # -----------------------------------------------------------------------------
@@ -119,7 +179,7 @@ plot_hill <- ggplot(asy_est,
   geom_col(position = position_dodge(width = 0.6),
            width = 0.5, alpha = 0.85) +
   geom_errorbar(position = position_dodge(width = 0.6),
-                width = 0.2, linewidth = 0.6) +
+                width = 0.2, linewidth = 0.35) +
   scale_fill_manual(values = season_colors,
                     labels = c("Rainy", "Dry")) +
   labs(x = "Diversity order (q)",
@@ -140,6 +200,7 @@ plot_curves <- ggiNEXT(q0_out, type = 1) +
   scale_fill_manual(values = season_colors) +
   guides(color = guide_legend(title = NULL),
          fill  = guide_legend(title = NULL)) +
+  scale_x_continuous(labels = scales::label_comma()) +
   labs(y = "Species richness (q0)", x = "Number of individuals") +
   theme_beetles +
   theme(legend.position = "top")
@@ -150,9 +211,14 @@ plot_coverage <- ggiNEXT(q0_out, type = 2) +
   scale_fill_manual(values = season_colors) +
   guides(color = guide_legend(title = NULL),
          fill  = guide_legend(title = NULL)) +
+  scale_x_continuous(labels = scales::label_comma()) +
   labs(x = "Number of individuals", y = "Sample coverage") +
   theme_beetles +
   theme(legend.position = "none")
+
+# smaller lines and symbols for journal-size figures
+plot_curves   <- shrink_inext(plot_curves)
+plot_coverage <- shrink_inext(plot_coverage)
 
 combined_rar <- ggarrange(plot_curves, plot_coverage,
                           ncol = 1, nrow = 2,
@@ -166,8 +232,10 @@ combined_rar <- ggarrange(plot_curves, plot_coverage,
 
 make_boxplot <- function(data, yvar, ylab, ylims, breaks) {
   ggplot(data, aes(x = season, y = .data[[yvar]], fill = season)) +
-    geom_boxplot(width = 0.6, outlier.shape = NA, alpha = 0.7) +
-    geom_jitter(width = 0.15, size = 1.8, alpha = 0.5, color = "gray30") +
+    geom_boxplot(width = 0.6, outlier.shape = NA, alpha = box_alpha,
+                 linewidth = line_mm * 0.9) +
+    geom_point(position = position_jitter(width = 0.15, height = 0, seed = 1),
+               size = point_size, alpha = point_alpha, colour = "gray30", shape = 16) +
     scale_fill_manual(values = season_colors) +
     scale_y_continuous(ylab, breaks = breaks, limits = ylims) +
     theme_beetles +
@@ -193,6 +261,6 @@ panel_alpha <- ggarrange(p_abund, p_rich, p_shan, p_piel,
 # 7. Export
 # -----------------------------------------------------------------------------
 
-ggsave("figures/diversityHill.svg",     plot_hill,    width = 10, height = 7,  dpi = 600, bg = "white")
-ggsave("figures/diversityCurves.svg",   combined_rar, width = 8,  height = 10, dpi = 600, bg = "white")
-ggsave("figures/diversityBoxplots.svg", panel_alpha,  width = 12, height = 10, dpi = 600, bg = "white")
+save_fig(plot_hill,    "FigS1_hill",        width = figS1_width,    height = figS1_height)
+save_fig(combined_rar, "diversityCurves",   width = curves_width,   height = curves_height)
+save_fig(panel_alpha,  "diversityBoxplots", width = boxplots_width, height = boxplots_height)

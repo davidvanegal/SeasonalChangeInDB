@@ -10,6 +10,73 @@ library(BiodiversityR)
 library(ggrepel)
 library(ggpubr)
 
+# Several packages (e.g. MASS, attached by multcomp when GLMM.R was run first in the same
+# R session) mask dplyr::select; this keeps the dplyr version.
+select <- dplyr::select
+
+# =============================================================================
+# FIGURE SETTINGS (edit here)
+# =============================================================================
+
+# Size of the figure, in mm (journal column widths: 84 single, 129 medium, 174 double)
+figS2_width <- 174;  figS2_height <- 95     # Fig. S2   rank-abundance curves
+
+# Text: family and sizes in points, as they print at final size
+font_family <- "Arial"     # any font installed on your computer
+text_pt     <- 8           # tick labels
+title_pt    <- 9           # axis titles and panel names (Rainy season / Dry season)
+label_pt    <- 7           # species names next to the points
+
+# Colours and marks
+season_colors <- c(Rainy = "steelblue4", Dry = "cyan3")
+ra_line_mm    <- 0.5       # width of the rank-abundance lines
+ra_point_size <- 1.6       # symbols
+rad_show  <- "best"   # theoretical curves: "best" = lowest AIC in each season, "all" = the five models
+theory_mm <- 0.5      # width of the theoretical curves
+n_label <- 5   # number of species named next to the curves (most abundant first)
+box_alpha     <- 0.7       # transparency of the boxes (evenness boxplot)
+point_size    <- 0.9       # site points (evenness boxplot)
+point_alpha   <- 0.5
+line_mm       <- 0.35      # width of axis and box lines
+
+# Output: one PNG and one SVG per figure
+fig_dir <- "figures"
+png_dpi <- 300
+
+# --- Style and helper functions ---------------------------------------------
+
+if (!font_family %in% systemfonts::system_fonts()$family) {
+  warning("Font '", font_family, "' is not installed; using the default sans font.", call. = FALSE)
+  font_family <- "sans"
+}
+
+pt_to_mm <- function(pt) pt / ggplot2::.pt      # ggplot text sizes are in mm
+
+theme_beetles <- theme_classic(base_family = font_family, base_size = text_pt) +
+  theme(
+    text             = element_text(family = font_family, colour = "black"),
+    axis.text        = element_text(colour = "black", size = text_pt),
+    axis.title       = element_text(colour = "black", size = title_pt, face = "bold"),
+    axis.title.y     = element_text(margin = margin(r = 4)),
+    axis.title.x     = element_text(margin = margin(t = 4)),
+    axis.line        = element_line(colour = "black", linewidth = line_mm),
+    axis.ticks       = element_line(colour = "black", linewidth = line_mm),
+    panel.grid.major = element_line(colour = "gray95", linewidth = 0.25, linetype = "dashed"),
+    panel.grid.minor = element_blank(),
+    legend.position  = "none",
+    strip.text       = element_text(size = title_pt, face = "bold"),
+    strip.background = element_blank()
+  )
+
+# Save a figure as PNG and SVG in fig_dir, at the given size (mm)
+save_fig <- function(plot, name, width, height) {
+  dir.create(fig_dir, showWarnings = FALSE, recursive = TRUE)
+  ggsave(file.path(fig_dir, paste0(name, ".png")), plot, width = width, height = height,
+         units = "mm", dpi = png_dpi, bg = "white", device = ragg::agg_png)
+  ggsave(file.path(fig_dir, paste0(name, ".svg")), plot, width = width, height = height,
+         units = "mm", bg = "white", device = svglite::svglite)
+}
+
 # -----------------------------------------------------------------------------
 # 1. Data
 # -----------------------------------------------------------------------------
@@ -45,26 +112,6 @@ comm_wide <- raw |>
 sp_mat <- comm_wide |> select(-season, -site) |> as.data.frame()
 
 # -----------------------------------------------------------------------------
-# 2. Plot theme and colors
-# -----------------------------------------------------------------------------
-
-season_colors <- c(Rainy = "steelblue4", Dry = "cyan3")
-
-theme_beetles <- theme_classic(base_family = "serif", base_size = 16) +
-  theme(
-    axis.text        = element_text(color = "black", size = 14),
-    axis.title       = element_text(color = "black", size = 18, face = "bold"),
-    axis.title.y     = element_text(margin = margin(r = 10)),
-    axis.title.x     = element_text(margin = margin(t = 10)),
-    axis.line        = element_line(color = "black"),
-    panel.grid.major = element_line(color = "gray95", linetype = "dashed"),
-    panel.grid.minor = element_blank(),
-    legend.text      = element_text(size = 14),
-    legend.title     = element_text(size = 16, face = "bold"),
-    legend.position  = "top"
-  )
-
-# -----------------------------------------------------------------------------
 # 3. Rank-abundance with BiodiversityR
 # rankabundance() returns: rank, abundance, proportion, plower, pupper
 # -----------------------------------------------------------------------------
@@ -92,46 +139,7 @@ ra_top15 <- ra_all |>
   mutate(season = factor(season, levels = c("Rainy", "Dry")))
 
 # -----------------------------------------------------------------------------
-# 4. Rank-abundance plot
-# -----------------------------------------------------------------------------
-
-plot_ra <- ggplot(ra_top15,
-                  aes(x = rank, y = proportion,
-                      color = season, shape = season)) +
-  geom_line(linewidth = 0.9) +
-  geom_point(size = 3.5) +
-  geom_text(
-    aes(label = species),
-    size     = 5,
-    family   = "serif",
-    fontface = "italic",
-    color    = "black",
-    angle    = 45,
-    vjust    = -0.52,
-    hjust    = -0.08
-  )+
-  scale_color_manual(values = season_colors,
-                     labels = c("Rainy season", "Dry season")) +
-  scale_shape_manual(values = c(Rainy = 17, Dry = 16),
-                     labels = c("Rainy season", "Dry season")) +
-  scale_x_continuous("Species rank", breaks = seq(1, 16, 2),
-                     expand = expansion(mult = c(0.05, 0.35))) +
-  scale_y_continuous("Proportional abundance",
-                     labels = scales::number_format(accuracy = 1),
-                     expand = expansion(mult = c(0.05, 0.60)))+  # 60% de espacio arriba +
-  facet_wrap(~ season,                                          # <-- agregado
-             labeller = labeller(season = c(Rainy = "Rainy season",
-                                            Dry = "Dry season"))) +
-  labs(color = "Season", shape = "Season") +
-  theme_beetles +
-  theme(
-    strip.text       = element_text(size = 16, face = "bold", family = "serif"),
-    strip.background = element_blank(),
-    legend.position  = "none"                                   # <-- quitar leyenda, ya están los facets
-  )
-
-# -----------------------------------------------------------------------------
-# 5. Fit theoretical rank-abundance models (vegan::radfit)
+# 4. Fit theoretical rank-abundance models (vegan::radfit)
 # Models compared: Null, Preemption, Log-Normal, Zipf, Mandelbrot
 # Best model selected by AIC
 # -----------------------------------------------------------------------------
@@ -152,6 +160,85 @@ best_dry <- names(which.min(AIC(rad_dry)))
 best_Rainy <- names(which.min(AIC(rad_Rainy)))
 
 cat(sprintf("\nBest model — Dry: %s | Rainy: %s\n", best_dry, best_Rainy))
+
+# Fitted curves of the models, as proportional abundance (%), the same scale
+# as the observed curves
+rad_to_df <- function(fit, ssn, total) {
+  fv <- fitted(fit)                               # one column per model, one row per rank
+  as_tibble(fv) |>
+    mutate(rank = seq_len(nrow(fv))) |>
+    pivot_longer(-rank, names_to = "model", values_to = "fitted") |>
+    mutate(season = ssn, proportion = 100 * fitted / total)
+}
+
+rad_curves <- bind_rows(
+  rad_to_df(rad_dry,   "Dry",   sum(sp_mat_season["Dry", ])),
+  rad_to_df(rad_Rainy, "Rainy", sum(sp_mat_season["Rainy", ]))
+) |>
+  mutate(season = factor(season, levels = c("Rainy", "Dry")))
+
+best_models <- tibble(season = factor(c("Rainy", "Dry"), levels = c("Rainy", "Dry")),
+                      model  = c(best_Rainy, best_dry))
+
+# Curves to draw: the best model of each season, or all five (rad_show)
+rad_plot <- if (rad_show == "best") {
+  semi_join(rad_curves, best_models, by = c("season", "model"))
+} else rad_curves
+
+# -----------------------------------------------------------------------------
+# 5. Rank-abundance plot with the theoretical curves
+# -----------------------------------------------------------------------------
+
+ra_obs <- ra_all |> mutate(season = factor(season, levels = c("Rainy", "Dry")))
+
+plot_ra <- ggplot(ra_obs,
+                  aes(x = rank, y = proportion,
+                      color = season, shape = season)) +
+  # theoretical curves (behind the observed ones)
+  geom_line(data = rad_plot,
+            aes(x = rank, y = proportion, linetype = model, group = model),
+            inherit.aes = FALSE, colour = "black", linewidth = theory_mm) +
+  scale_linetype_manual(name = "Model",
+                        values = c(Null = "dotted", Preemption = "dashed",
+                                   Lognormal = "longdash", Zipf = "dotdash",
+                                   Mandelbrot = "twodash")) +
+  # name of the best model in each panel
+  (if (rad_show == "best")
+    geom_text(data = best_models, aes(label = paste("Best fit:", model)),
+              x = Inf, y = Inf, inherit.aes = FALSE, hjust = 1.05, vjust = 1.8,
+              size = pt_to_mm(text_pt), family = font_family)) +
+  geom_line(linewidth = ra_line_mm) +
+  geom_point(size = ra_point_size) +
+  # names of the most abundant species, placed to the right of their points
+  ggrepel::geom_text_repel(
+    data = filter(ra_obs, rank <= n_label), aes(label = species),
+    size = pt_to_mm(label_pt), family = font_family, fontface = "italic",
+    color = "black", hjust = 0, nudge_x = 1.5, direction = "y",
+    min.segment.length = 0, segment.size = 0.25, segment.color = "gray50",
+    box.padding = 0.15, seed = 1
+  ) +
+  scale_color_manual(values = season_colors,
+                     labels = c("Rainy season", "Dry season")) +
+  scale_shape_manual(values = c(Rainy = 17, Dry = 16),
+                     labels = c("Rainy season", "Dry season")) +
+  scale_x_continuous("Species rank", breaks = c(1, 10, 20, 30),
+                     expand = expansion(mult = c(0.03, 0.08))) +
+  scale_y_log10("Proportional abundance (%)",
+                breaks = c(0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50),
+                labels = scales::label_number(drop0trailing = TRUE),
+                expand = expansion(mult = c(0.05, 0.12))) +
+  facet_wrap(~ season,
+             labeller = labeller(season = c(Rainy = "Rainy season",
+                                            Dry = "Dry season"))) +
+  labs(color = "Season", shape = "Season") +
+  guides(color = "none", shape = "none") +
+  theme_beetles +
+  theme(
+    strip.text       = element_text(size = title_pt, face = "bold"),
+    strip.background = element_blank(),
+    # the legend of the models is only needed when all five are drawn
+    legend.position  = if (rad_show == "all") "bottom" else "none"
+  )
 
 # -----------------------------------------------------------------------------
 # 6. Pielou's evenness per site x season
@@ -190,8 +277,10 @@ print(pielou_pooled)
 
 plot_pielou <- ggplot(pielou_df,
                       aes(x = season, y = pielou, fill = season)) +
-  geom_boxplot(width = 0.6, outlier.shape = NA, alpha = 0.7) +
-  geom_jitter(width = 0.15, size = 1.8, alpha = 0.5, color = "gray30") +
+  geom_boxplot(width = 0.6, outlier.shape = NA, alpha = box_alpha,
+               linewidth = line_mm * 0.9) +
+  geom_point(position = position_jitter(width = 0.15, height = 0, seed = 1),
+             size = point_size, alpha = point_alpha, colour = "gray30", shape = 16) +
   scale_fill_manual(values = season_colors) +
   scale_y_continuous(NULL,
                      breaks = seq(0, 1, 0.25),
@@ -204,8 +293,7 @@ plot_pielou <- ggplot(pielou_df,
 # 7. Export
 # -----------------------------------------------------------------------------
 
-ggsave("figures/rankAbundance.svg", plot_ra,
-       width = 16, height = 7, dpi = 600, bg = "white")
+save_fig(plot_ra, "FigS2_rankAbundance", width = figS2_width, height = figS2_height)
 
 # Save radfit model comparison to Excel
 wb <- openxlsx::createWorkbook()
@@ -236,4 +324,5 @@ openxlsx::addWorksheet(wb, "Pielou")
 openxlsx::writeDataTable(wb, "Pielou", pielou_summary,
                          tableStyle = "TableStyleMedium9")
 
+dir.create("results", showWarnings = FALSE)
 openxlsx::saveWorkbook(wb, "results/rankAbundanceResults.xlsx", overwrite = TRUE)

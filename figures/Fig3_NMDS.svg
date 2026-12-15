@@ -1,0 +1,1296 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="425.20pt"
+   height="311.81pt"
+   viewBox="0 0 425.20 311.81"
+   version="1.1"
+   id="svg187"
+   sodipodi:docname="Fig3_NMDS.svg"
+   inkscape:export-filename="Fig3_NMDS.png"
+   inkscape:export-xdpi="300"
+   inkscape:export-ydpi="300"
+   inkscape:version="1.4.2 (f4327f4, 2025-05-13)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs187" />
+  <sodipodi:namedview
+     id="namedview187"
+     pagecolor="#505050"
+     bordercolor="#eeeeee"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#505050"
+     inkscape:document-units="pt"
+     inkscape:zoom="2.0565409"
+     inkscape:cx="283.48574"
+     inkscape:cy="207.87333"
+     inkscape:window-width="1860"
+     inkscape:window-height="1051"
+     inkscape:window-x="51"
+     inkscape:window-y="-9"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="g166" />
+  <g
+     class="svglite"
+     id="g187">
+    <defs
+       id="defs1">
+      <style
+         type="text/css"
+         id="style1"><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+    </defs>
+    <rect
+       width="100%"
+       height="100%"
+       style="stroke: none; fill: #FFFFFF;"
+       id="rect1" />
+    <defs
+       id="defs2">
+      <clipPath
+         id="cpMC4wMHw0MjUuMjB8MC4wMHwzMTEuODE=">
+        <rect
+           x="0.00"
+           y="0.00"
+           width="425.20"
+           height="311.81"
+           id="rect2" />
+      </clipPath>
+    </defs>
+    <g
+       clip-path="url(#cpMC4wMHw0MjUuMjB8MC4wMHwzMTEuODE=)"
+       id="g3">
+      <rect
+         x="0.000000000000032"
+         y="0.00"
+         width="425.20"
+         height="311.81"
+         style="stroke-width: 0.78; stroke: #FFFFFF; fill: #FFFFFF;"
+         id="rect3" />
+    </g>
+    <defs
+       id="defs4">
+      <clipPath
+         id="cpMzMuNjh8NDIxLjIxfDM3LjIxfDI4NC41MQ==">
+        <rect
+           x="33.68"
+           y="37.21"
+           width="387.53"
+           height="247.30"
+           id="rect4" />
+      </clipPath>
+    </defs>
+    <g
+       clip-path="url(#cpMzMuNjh8NDIxLjIxfDM3LjIxfDI4NC41MQ==)"
+       id="g166">
+      <rect
+         x="33.68"
+         y="37.21"
+         width="387.53"
+         height="247.30"
+         style="stroke-width: 0.78; stroke: none; fill: #FFFFFF;"
+         id="rect5" />
+      <polyline
+         points="33.68,235.81 421.21,235.81 "
+         style="stroke-width: 0.53; stroke: #F2F2F2; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="polyline5" />
+      <polyline
+         points="33.68,179.58 421.21,179.58 "
+         style="stroke-width: 0.53; stroke: #F2F2F2; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="polyline6" />
+      <polyline
+         points="33.68,123.35 421.21,123.35 "
+         style="stroke-width: 0.53; stroke: #F2F2F2; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="polyline7" />
+      <polyline
+         points="33.68,67.11 421.21,67.11 "
+         style="stroke-width: 0.53; stroke: #F2F2F2; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="polyline8" />
+      <polyline
+         points="78.99,284.51 78.99,37.21 "
+         style="stroke-width: 0.53; stroke: #F2F2F2; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="polyline9" />
+      <polyline
+         points="198.25,284.51 198.25,37.21 "
+         style="stroke-width: 0.53; stroke: #F2F2F2; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="polyline10" />
+      <polyline
+         points="317.52,284.51 317.52,37.21 "
+         style="stroke-width: 0.53; stroke: #F2F2F2; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="polyline11" />
+      <line
+         x1="164.48"
+         y1="236.90"
+         x2="203.03"
+         y2="182.33"
+         style="stroke-width: 0.53; stroke: #36648B; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line11" />
+      <line
+         x1="259.28"
+         y1="249.35"
+         x2="203.03"
+         y2="182.33"
+         style="stroke-width: 0.53; stroke: #36648B; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line12" />
+      <line
+         x1="290.05"
+         y1="192.26"
+         x2="203.03"
+         y2="182.33"
+         style="stroke-width: 0.53; stroke: #36648B; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line13" />
+      <line
+         x1="153.02"
+         y1="209.34"
+         x2="203.03"
+         y2="182.33"
+         style="stroke-width: 0.53; stroke: #36648B; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line14" />
+      <line
+         x1="207.05"
+         y1="233.71"
+         x2="203.03"
+         y2="182.33"
+         style="stroke-width: 0.53; stroke: #36648B; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line15" />
+      <line
+         x1="156.95"
+         y1="149.63"
+         x2="203.03"
+         y2="182.33"
+         style="stroke-width: 0.53; stroke: #36648B; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line16" />
+      <line
+         x1="194.27"
+         y1="237.27"
+         x2="203.03"
+         y2="182.33"
+         style="stroke-width: 0.53; stroke: #36648B; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line17" />
+      <line
+         x1="192.50"
+         y1="262.85"
+         x2="203.03"
+         y2="182.33"
+         style="stroke-width: 0.53; stroke: #36648B; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line18" />
+      <line
+         x1="204.42"
+         y1="179.13"
+         x2="203.03"
+         y2="182.33"
+         style="stroke-width: 0.53; stroke: #36648B; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line19" />
+      <line
+         x1="246.43"
+         y1="245.59"
+         x2="203.03"
+         y2="182.33"
+         style="stroke-width: 0.53; stroke: #36648B; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line20" />
+      <line
+         x1="303.91"
+         y1="111.89"
+         x2="203.03"
+         y2="182.33"
+         style="stroke-width: 0.53; stroke: #36648B; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line21" />
+      <line
+         x1="388.92"
+         y1="214.07"
+         x2="203.03"
+         y2="182.33"
+         style="stroke-width: 0.53; stroke: #36648B; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line22" />
+      <line
+         x1="268.21"
+         y1="188.20"
+         x2="203.03"
+         y2="182.33"
+         style="stroke-width: 0.53; stroke: #36648B; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line23" />
+      <line
+         x1="136.49"
+         y1="132.04"
+         x2="203.03"
+         y2="182.33"
+         style="stroke-width: 0.53; stroke: #36648B; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line24" />
+      <line
+         x1="311.32"
+         y1="176.27"
+         x2="203.03"
+         y2="182.33"
+         style="stroke-width: 0.53; stroke: #36648B; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line25" />
+      <line
+         x1="209.41"
+         y1="242.77"
+         x2="203.03"
+         y2="182.33"
+         style="stroke-width: 0.53; stroke: #36648B; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line26" />
+      <line
+         x1="133.43"
+         y1="199.02"
+         x2="203.03"
+         y2="182.33"
+         style="stroke-width: 0.53; stroke: #36648B; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line27" />
+      <line
+         x1="138.68"
+         y1="186.78"
+         x2="203.03"
+         y2="182.33"
+         style="stroke-width: 0.53; stroke: #36648B; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line28" />
+      <line
+         x1="211.10"
+         y1="183.34"
+         x2="203.03"
+         y2="182.33"
+         style="stroke-width: 0.53; stroke: #36648B; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line29" />
+      <line
+         x1="286.66"
+         y1="184.96"
+         x2="203.03"
+         y2="182.33"
+         style="stroke-width: 0.53; stroke: #36648B; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line30" />
+      <line
+         x1="176.13"
+         y1="234.44"
+         x2="203.03"
+         y2="182.33"
+         style="stroke-width: 0.53; stroke: #36648B; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line31" />
+      <line
+         x1="163.33"
+         y1="190.56"
+         x2="203.03"
+         y2="182.33"
+         style="stroke-width: 0.53; stroke: #36648B; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line32" />
+      <line
+         x1="123.55"
+         y1="171.38"
+         x2="203.03"
+         y2="182.33"
+         style="stroke-width: 0.53; stroke: #36648B; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line33" />
+      <line
+         x1="167.48"
+         y1="214.10"
+         x2="203.03"
+         y2="182.33"
+         style="stroke-width: 0.53; stroke: #36648B; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line34" />
+      <line
+         x1="281.64"
+         y1="124.84"
+         x2="203.03"
+         y2="182.33"
+         style="stroke-width: 0.53; stroke: #36648B; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line35" />
+      <line
+         x1="376.78"
+         y1="156.67"
+         x2="203.03"
+         y2="182.33"
+         style="stroke-width: 0.53; stroke: #36648B; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line36" />
+      <line
+         x1="249.74"
+         y1="119.18"
+         x2="203.03"
+         y2="182.33"
+         style="stroke-width: 0.53; stroke: #36648B; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line37" />
+      <line
+         x1="185.79"
+         y1="188.56"
+         x2="203.03"
+         y2="182.33"
+         style="stroke-width: 0.53; stroke: #36648B; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line38" />
+      <line
+         x1="142.05"
+         y1="140.66"
+         x2="203.03"
+         y2="182.33"
+         style="stroke-width: 0.53; stroke: #36648B; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line39" />
+      <line
+         x1="131.58"
+         y1="205.86"
+         x2="203.03"
+         y2="182.33"
+         style="stroke-width: 0.53; stroke: #36648B; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line40" />
+      <line
+         x1="125.67"
+         y1="125.00"
+         x2="203.03"
+         y2="182.33"
+         style="stroke-width: 0.53; stroke: #36648B; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line41" />
+      <line
+         x1="139.80"
+         y1="191.96"
+         x2="203.03"
+         y2="182.33"
+         style="stroke-width: 0.53; stroke: #36648B; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line42" />
+      <line
+         x1="135.10"
+         y1="171.46"
+         x2="203.03"
+         y2="182.33"
+         style="stroke-width: 0.53; stroke: #36648B; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line43" />
+      <line
+         x1="167.93"
+         y1="227.12"
+         x2="203.03"
+         y2="182.33"
+         style="stroke-width: 0.53; stroke: #36648B; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line44" />
+      <line
+         x1="181.37"
+         y1="221.46"
+         x2="203.03"
+         y2="182.33"
+         style="stroke-width: 0.53; stroke: #36648B; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line45" />
+      <line
+         x1="65.98"
+         y1="107.76"
+         x2="203.03"
+         y2="182.33"
+         style="stroke-width: 0.53; stroke: #36648B; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line46" />
+      <line
+         x1="261.09"
+         y1="111.46"
+         x2="203.03"
+         y2="182.33"
+         style="stroke-width: 0.53; stroke: #36648B; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line47" />
+      <line
+         x1="268.16"
+         y1="82.33"
+         x2="203.03"
+         y2="182.33"
+         style="stroke-width: 0.53; stroke: #36648B; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line48" />
+      <line
+         x1="118.33"
+         y1="110.84"
+         x2="203.03"
+         y2="182.33"
+         style="stroke-width: 0.53; stroke: #36648B; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line49" />
+      <line
+         x1="182.67"
+         y1="242.35"
+         x2="193.47"
+         y2="176.82"
+         style="stroke-width: 0.53; stroke: #00CDCD; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line50" />
+      <line
+         x1="246.91"
+         y1="230.82"
+         x2="193.47"
+         y2="176.82"
+         style="stroke-width: 0.53; stroke: #00CDCD; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line51" />
+      <line
+         x1="236.55"
+         y1="191.19"
+         x2="193.47"
+         y2="176.82"
+         style="stroke-width: 0.53; stroke: #00CDCD; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line52" />
+      <line
+         x1="89.64"
+         y1="173.22"
+         x2="193.47"
+         y2="176.82"
+         style="stroke-width: 0.53; stroke: #00CDCD; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line53" />
+      <line
+         x1="210.64"
+         y1="199.97"
+         x2="193.47"
+         y2="176.82"
+         style="stroke-width: 0.53; stroke: #00CDCD; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line54" />
+      <line
+         x1="154.14"
+         y1="162.22"
+         x2="193.47"
+         y2="176.82"
+         style="stroke-width: 0.53; stroke: #00CDCD; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line55" />
+      <line
+         x1="194.26"
+         y1="211.18"
+         x2="193.47"
+         y2="176.82"
+         style="stroke-width: 0.53; stroke: #00CDCD; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line56" />
+      <line
+         x1="186.15"
+         y1="210.08"
+         x2="193.47"
+         y2="176.82"
+         style="stroke-width: 0.53; stroke: #00CDCD; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line57" />
+      <line
+         x1="183.62"
+         y1="101.32"
+         x2="193.47"
+         y2="176.82"
+         style="stroke-width: 0.53; stroke: #00CDCD; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line58" />
+      <line
+         x1="256.44"
+         y1="179.78"
+         x2="193.47"
+         y2="176.82"
+         style="stroke-width: 0.53; stroke: #00CDCD; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line59" />
+      <line
+         x1="255.21"
+         y1="137.00"
+         x2="193.47"
+         y2="176.82"
+         style="stroke-width: 0.53; stroke: #00CDCD; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line60" />
+      <line
+         x1="256.22"
+         y1="214.33"
+         x2="193.47"
+         y2="176.82"
+         style="stroke-width: 0.53; stroke: #00CDCD; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line61" />
+      <line
+         x1="244.40"
+         y1="197.99"
+         x2="193.47"
+         y2="176.82"
+         style="stroke-width: 0.53; stroke: #00CDCD; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line62" />
+      <line
+         x1="194.27"
+         y1="147.03"
+         x2="193.47"
+         y2="176.82"
+         style="stroke-width: 0.53; stroke: #00CDCD; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line63" />
+      <line
+         x1="271.96"
+         y1="199.31"
+         x2="193.47"
+         y2="176.82"
+         style="stroke-width: 0.53; stroke: #00CDCD; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line64" />
+      <line
+         x1="193.13"
+         y1="194.14"
+         x2="193.47"
+         y2="176.82"
+         style="stroke-width: 0.53; stroke: #00CDCD; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line65" />
+      <line
+         x1="119.28"
+         y1="214.12"
+         x2="193.47"
+         y2="176.82"
+         style="stroke-width: 0.53; stroke: #00CDCD; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line66" />
+      <line
+         x1="153.72"
+         y1="180.08"
+         x2="193.47"
+         y2="176.82"
+         style="stroke-width: 0.53; stroke: #00CDCD; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line67" />
+      <line
+         x1="182.91"
+         y1="228.05"
+         x2="193.47"
+         y2="176.82"
+         style="stroke-width: 0.53; stroke: #00CDCD; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line68" />
+      <line
+         x1="209.18"
+         y1="193.95"
+         x2="193.47"
+         y2="176.82"
+         style="stroke-width: 0.53; stroke: #00CDCD; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line69" />
+      <line
+         x1="192.24"
+         y1="216.93"
+         x2="193.47"
+         y2="176.82"
+         style="stroke-width: 0.53; stroke: #00CDCD; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line70" />
+      <line
+         x1="163.63"
+         y1="193.93"
+         x2="193.47"
+         y2="176.82"
+         style="stroke-width: 0.53; stroke: #00CDCD; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line71" />
+      <line
+         x1="179.48"
+         y1="198.42"
+         x2="193.47"
+         y2="176.82"
+         style="stroke-width: 0.53; stroke: #00CDCD; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line72" />
+      <line
+         x1="209.04"
+         y1="205.14"
+         x2="193.47"
+         y2="176.82"
+         style="stroke-width: 0.53; stroke: #00CDCD; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line73" />
+      <line
+         x1="248.24"
+         y1="130.86"
+         x2="193.47"
+         y2="176.82"
+         style="stroke-width: 0.53; stroke: #00CDCD; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line74" />
+      <line
+         x1="321.62"
+         y1="152.39"
+         x2="193.47"
+         y2="176.82"
+         style="stroke-width: 0.53; stroke: #00CDCD; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line75" />
+      <line
+         x1="245.14"
+         y1="109.04"
+         x2="193.47"
+         y2="176.82"
+         style="stroke-width: 0.53; stroke: #00CDCD; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line76" />
+      <line
+         x1="183.82"
+         y1="110.06"
+         x2="193.47"
+         y2="176.82"
+         style="stroke-width: 0.53; stroke: #00CDCD; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line77" />
+      <line
+         x1="156.25"
+         y1="168.68"
+         x2="193.47"
+         y2="176.82"
+         style="stroke-width: 0.53; stroke: #00CDCD; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line78" />
+      <line
+         x1="98.78"
+         y1="209.46"
+         x2="193.47"
+         y2="176.82"
+         style="stroke-width: 0.53; stroke: #00CDCD; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line79" />
+      <line
+         x1="120.74"
+         y1="144.62"
+         x2="193.47"
+         y2="176.82"
+         style="stroke-width: 0.53; stroke: #00CDCD; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line80" />
+      <line
+         x1="154.30"
+         y1="189.28"
+         x2="193.47"
+         y2="176.82"
+         style="stroke-width: 0.53; stroke: #00CDCD; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line81" />
+      <line
+         x1="181.82"
+         y1="175.70"
+         x2="193.47"
+         y2="176.82"
+         style="stroke-width: 0.53; stroke: #00CDCD; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line82" />
+      <line
+         x1="187.69"
+         y1="226.42"
+         x2="193.47"
+         y2="176.82"
+         style="stroke-width: 0.53; stroke: #00CDCD; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line83" />
+      <line
+         x1="191.23"
+         y1="197.60"
+         x2="193.47"
+         y2="176.82"
+         style="stroke-width: 0.53; stroke: #00CDCD; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line84" />
+      <line
+         x1="104.04"
+         y1="121.69"
+         x2="193.47"
+         y2="176.82"
+         style="stroke-width: 0.53; stroke: #00CDCD; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line85" />
+      <line
+         x1="225.52"
+         y1="144.22"
+         x2="193.47"
+         y2="176.82"
+         style="stroke-width: 0.53; stroke: #00CDCD; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line86" />
+      <line
+         x1="233.44"
+         y1="85.46"
+         x2="193.47"
+         y2="176.82"
+         style="stroke-width: 0.53; stroke: #00CDCD; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line87" />
+      <line
+         x1="127.22"
+         y1="108.05"
+         x2="193.47"
+         y2="176.82"
+         style="stroke-width: 0.53; stroke: #00CDCD; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line88" />
+      <polygon
+         points="386.33,211.98 387.49,206.04 387.99,199.96 387.83,193.77 387.02,187.47 385.55,181.11 383.43,174.71 380.67,168.29 377.28,161.88 373.27,155.50 368.67,149.17 363.48,142.93 357.73,136.80 351.44,130.80 344.63,124.95 337.34,119.29 329.59,113.82 321.42,108.57 312.84,103.57 303.91,98.83 294.65,94.38 285.10,90.22 275.29,86.38 265.27,82.86 255.08,79.70 244.75,76.89 234.34,74.44 223.86,72.38 213.38,70.70 202.93,69.41 192.55,68.52 182.28,68.04 172.17,67.95 162.25,68.27 152.56,68.99 143.14,70.11 134.04,71.62 125.27,73.53 116.88,75.81 108.91,78.47 101.37,81.49 94.31,84.86 87.75,88.56 81.72,92.59 76.24,96.92 71.33,101.55 67.01,106.44 63.29,111.58 60.20,116.96 57.75,122.55 55.94,128.32 54.78,134.26 54.28,140.34 54.44,146.54 55.26,152.83 56.73,159.19 58.85,165.59 61.61,172.01 65.00,178.43 69.00,184.81 73.61,191.13 78.80,197.37 84.55,203.50 90.84,209.50 97.64,215.35 104.93,221.02 112.68,226.48 120.86,231.73 129.43,236.73 138.37,241.47 147.63,245.93 157.18,250.08 166.98,253.93 177.00,257.44 187.19,260.61 197.52,263.42 207.94,265.86 218.41,267.93 228.89,269.60 239.34,270.89 249.72,271.78 259.99,272.27 270.10,272.35 280.03,272.03 289.71,271.31 299.13,270.19 308.24,268.68 317.01,266.78 325.39,264.49 333.37,261.83 340.90,258.81 347.96,255.45 354.52,251.74 360.56,247.71 366.04,243.38 370.95,238.76 375.27,233.86 378.98,228.72 382.07,223.34 384.52,217.76 "
+         style="stroke-width: 0.64; stroke: #36648B; fill: #36648B; fill-opacity: 0.20;"
+         id="polygon88" />
+      <polygon
+         points="321.62,152.33 320.97,147.48 319.85,142.68 318.27,137.96 316.23,133.33 313.74,128.82 310.81,124.45 307.45,120.22 303.68,116.16 299.51,112.29 294.95,108.61 290.03,105.14 284.76,101.90 279.17,98.90 273.27,96.15 267.09,93.67 260.66,91.45 254.00,89.51 247.13,87.87 240.08,86.51 232.89,85.46 225.58,84.71 218.17,84.27 210.70,84.13 203.20,84.31 195.69,84.79 188.22,85.58 180.79,86.68 173.45,88.07 166.23,89.76 159.15,91.73 152.23,93.99 145.52,96.51 139.03,99.29 132.79,102.33 126.82,105.60 121.15,109.09 115.81,112.80 110.80,116.70 106.15,120.78 101.89,125.03 98.02,129.42 94.56,133.95 91.53,138.59 88.93,143.32 86.78,148.13 85.09,152.99 83.86,157.90 83.10,162.82 82.80,167.73 82.98,172.63 83.63,177.49 84.75,182.29 86.34,187.01 88.38,191.63 90.87,196.14 93.80,200.52 97.15,204.75 100.93,208.80 105.10,212.68 109.66,216.36 114.58,219.82 119.85,223.06 125.44,226.06 131.34,228.81 137.51,231.30 143.95,233.52 150.61,235.45 157.48,237.10 164.52,238.45 171.72,239.51 179.03,240.26 186.44,240.70 193.90,240.83 201.41,240.66 208.91,240.17 216.39,239.38 223.81,238.29 231.15,236.90 238.38,235.21 245.46,233.23 252.37,230.98 259.09,228.46 265.58,225.67 271.82,222.64 277.78,219.37 283.45,215.87 288.80,212.17 293.81,208.27 298.45,204.18 302.72,199.94 306.59,195.54 310.05,191.02 313.08,186.38 315.68,181.65 317.83,176.84 319.52,171.97 320.75,167.07 321.51,162.15 321.80,157.23 "
+         style="stroke-width: 0.64; stroke: #00CDCD; fill: #00CDCD; fill-opacity: 0.20;"
+         id="polygon89" />
+      <circle
+         cx="164.48"
+         cy="236.90"
+         r="2.18"
+         style="stroke-width: 0.52; stroke: #36648B; stroke-opacity: 0.85; fill: #36648B; fill-opacity: 0.85;"
+         id="circle89" />
+      <circle
+         cx="259.28"
+         cy="249.35"
+         r="2.18"
+         style="stroke-width: 0.52; stroke: #36648B; stroke-opacity: 0.85; fill: #36648B; fill-opacity: 0.85;"
+         id="circle90" />
+      <circle
+         cx="290.05"
+         cy="192.26"
+         r="2.18"
+         style="stroke-width: 0.52; stroke: #36648B; stroke-opacity: 0.85; fill: #36648B; fill-opacity: 0.85;"
+         id="circle91" />
+      <circle
+         cx="153.02"
+         cy="209.34"
+         r="2.18"
+         style="stroke-width: 0.52; stroke: #36648B; stroke-opacity: 0.85; fill: #36648B; fill-opacity: 0.85;"
+         id="circle92" />
+      <circle
+         cx="207.05"
+         cy="233.71"
+         r="2.18"
+         style="stroke-width: 0.52; stroke: #36648B; stroke-opacity: 0.85; fill: #36648B; fill-opacity: 0.85;"
+         id="circle93" />
+      <circle
+         cx="156.95"
+         cy="149.63"
+         r="2.18"
+         style="stroke-width: 0.52; stroke: #36648B; stroke-opacity: 0.85; fill: #36648B; fill-opacity: 0.85;"
+         id="circle94" />
+      <circle
+         cx="194.27"
+         cy="237.27"
+         r="2.18"
+         style="stroke-width: 0.52; stroke: #36648B; stroke-opacity: 0.85; fill: #36648B; fill-opacity: 0.85;"
+         id="circle95" />
+      <circle
+         cx="192.50"
+         cy="262.85"
+         r="2.18"
+         style="stroke-width: 0.52; stroke: #36648B; stroke-opacity: 0.85; fill: #36648B; fill-opacity: 0.85;"
+         id="circle96" />
+      <circle
+         cx="204.42"
+         cy="179.13"
+         r="2.18"
+         style="stroke-width: 0.52; stroke: #36648B; stroke-opacity: 0.85; fill: #36648B; fill-opacity: 0.85;"
+         id="circle97" />
+      <circle
+         cx="246.43"
+         cy="245.59"
+         r="2.18"
+         style="stroke-width: 0.52; stroke: #36648B; stroke-opacity: 0.85; fill: #36648B; fill-opacity: 0.85;"
+         id="circle98" />
+      <circle
+         cx="303.91"
+         cy="111.89"
+         r="2.18"
+         style="stroke-width: 0.52; stroke: #36648B; stroke-opacity: 0.85; fill: #36648B; fill-opacity: 0.85;"
+         id="circle99" />
+      <circle
+         cx="388.92"
+         cy="214.07"
+         r="2.18"
+         style="stroke-width: 0.52; stroke: #36648B; stroke-opacity: 0.85; fill: #36648B; fill-opacity: 0.85;"
+         id="circle100" />
+      <circle
+         cx="268.21"
+         cy="188.20"
+         r="2.18"
+         style="stroke-width: 0.52; stroke: #36648B; stroke-opacity: 0.85; fill: #36648B; fill-opacity: 0.85;"
+         id="circle101" />
+      <circle
+         cx="136.49"
+         cy="132.04"
+         r="2.18"
+         style="stroke-width: 0.52; stroke: #36648B; stroke-opacity: 0.85; fill: #36648B; fill-opacity: 0.85;"
+         id="circle102" />
+      <circle
+         cx="311.32"
+         cy="176.27"
+         r="2.18"
+         style="stroke-width: 0.52; stroke: #36648B; stroke-opacity: 0.85; fill: #36648B; fill-opacity: 0.85;"
+         id="circle103" />
+      <circle
+         cx="209.41"
+         cy="242.77"
+         r="2.18"
+         style="stroke-width: 0.52; stroke: #36648B; stroke-opacity: 0.85; fill: #36648B; fill-opacity: 0.85;"
+         id="circle104" />
+      <circle
+         cx="133.43"
+         cy="199.02"
+         r="2.18"
+         style="stroke-width: 0.52; stroke: #36648B; stroke-opacity: 0.85; fill: #36648B; fill-opacity: 0.85;"
+         id="circle105" />
+      <circle
+         cx="138.68"
+         cy="186.78"
+         r="2.18"
+         style="stroke-width: 0.52; stroke: #36648B; stroke-opacity: 0.85; fill: #36648B; fill-opacity: 0.85;"
+         id="circle106" />
+      <circle
+         cx="211.10"
+         cy="183.34"
+         r="2.18"
+         style="stroke-width: 0.52; stroke: #36648B; stroke-opacity: 0.85; fill: #36648B; fill-opacity: 0.85;"
+         id="circle107" />
+      <circle
+         cx="286.66"
+         cy="184.96"
+         r="2.18"
+         style="stroke-width: 0.52; stroke: #36648B; stroke-opacity: 0.85; fill: #36648B; fill-opacity: 0.85;"
+         id="circle108" />
+      <circle
+         cx="176.13"
+         cy="234.44"
+         r="2.18"
+         style="stroke-width: 0.52; stroke: #36648B; stroke-opacity: 0.85; fill: #36648B; fill-opacity: 0.85;"
+         id="circle109" />
+      <circle
+         cx="163.33"
+         cy="190.56"
+         r="2.18"
+         style="stroke-width: 0.52; stroke: #36648B; stroke-opacity: 0.85; fill: #36648B; fill-opacity: 0.85;"
+         id="circle110" />
+      <circle
+         cx="123.55"
+         cy="171.38"
+         r="2.18"
+         style="stroke-width: 0.52; stroke: #36648B; stroke-opacity: 0.85; fill: #36648B; fill-opacity: 0.85;"
+         id="circle111" />
+      <circle
+         cx="167.48"
+         cy="214.10"
+         r="2.18"
+         style="stroke-width: 0.52; stroke: #36648B; stroke-opacity: 0.85; fill: #36648B; fill-opacity: 0.85;"
+         id="circle112" />
+      <circle
+         cx="281.64"
+         cy="124.84"
+         r="2.18"
+         style="stroke-width: 0.52; stroke: #36648B; stroke-opacity: 0.85; fill: #36648B; fill-opacity: 0.85;"
+         id="circle113" />
+      <circle
+         cx="376.78"
+         cy="156.67"
+         r="2.18"
+         style="stroke-width: 0.52; stroke: #36648B; stroke-opacity: 0.85; fill: #36648B; fill-opacity: 0.85;"
+         id="circle114" />
+      <circle
+         cx="249.74"
+         cy="119.18"
+         r="2.18"
+         style="stroke-width: 0.52; stroke: #36648B; stroke-opacity: 0.85; fill: #36648B; fill-opacity: 0.85;"
+         id="circle115" />
+      <circle
+         cx="185.79"
+         cy="188.56"
+         r="2.18"
+         style="stroke-width: 0.52; stroke: #36648B; stroke-opacity: 0.85; fill: #36648B; fill-opacity: 0.85;"
+         id="circle116" />
+      <circle
+         cx="142.05"
+         cy="140.66"
+         r="2.18"
+         style="stroke-width: 0.52; stroke: #36648B; stroke-opacity: 0.85; fill: #36648B; fill-opacity: 0.85;"
+         id="circle117" />
+      <circle
+         cx="131.58"
+         cy="205.86"
+         r="2.18"
+         style="stroke-width: 0.52; stroke: #36648B; stroke-opacity: 0.85; fill: #36648B; fill-opacity: 0.85;"
+         id="circle118" />
+      <circle
+         cx="125.67"
+         cy="125.00"
+         r="2.18"
+         style="stroke-width: 0.52; stroke: #36648B; stroke-opacity: 0.85; fill: #36648B; fill-opacity: 0.85;"
+         id="circle119" />
+      <circle
+         cx="139.80"
+         cy="191.96"
+         r="2.18"
+         style="stroke-width: 0.52; stroke: #36648B; stroke-opacity: 0.85; fill: #36648B; fill-opacity: 0.85;"
+         id="circle120" />
+      <circle
+         cx="135.10"
+         cy="171.46"
+         r="2.18"
+         style="stroke-width: 0.52; stroke: #36648B; stroke-opacity: 0.85; fill: #36648B; fill-opacity: 0.85;"
+         id="circle121" />
+      <circle
+         cx="167.93"
+         cy="227.12"
+         r="2.18"
+         style="stroke-width: 0.52; stroke: #36648B; stroke-opacity: 0.85; fill: #36648B; fill-opacity: 0.85;"
+         id="circle122" />
+      <circle
+         cx="181.37"
+         cy="221.46"
+         r="2.18"
+         style="stroke-width: 0.52; stroke: #36648B; stroke-opacity: 0.85; fill: #36648B; fill-opacity: 0.85;"
+         id="circle123" />
+      <circle
+         cx="65.98"
+         cy="107.76"
+         r="2.18"
+         style="stroke-width: 0.52; stroke: #36648B; stroke-opacity: 0.85; fill: #36648B; fill-opacity: 0.85;"
+         id="circle124" />
+      <circle
+         cx="261.09"
+         cy="111.46"
+         r="2.18"
+         style="stroke-width: 0.52; stroke: #36648B; stroke-opacity: 0.85; fill: #36648B; fill-opacity: 0.85;"
+         id="circle125" />
+      <circle
+         cx="268.16"
+         cy="82.33"
+         r="2.18"
+         style="stroke-width: 0.52; stroke: #36648B; stroke-opacity: 0.85; fill: #36648B; fill-opacity: 0.85;"
+         id="circle126" />
+      <circle
+         cx="118.33"
+         cy="110.84"
+         r="2.18"
+         style="stroke-width: 0.52; stroke: #36648B; stroke-opacity: 0.85; fill: #36648B; fill-opacity: 0.85;"
+         id="circle127" />
+      <polygon
+         points="182.67,238.97 185.60,244.05 179.73,244.05 "
+         style="stroke-width: 0.52; stroke: #00CDCD; stroke-opacity: 0.85; fill: #00CDCD; fill-opacity: 0.85;"
+         id="polygon127" />
+      <polygon
+         points="246.91,227.43 249.84,232.51 243.97,232.51 "
+         style="stroke-width: 0.52; stroke: #00CDCD; stroke-opacity: 0.85; fill: #00CDCD; fill-opacity: 0.85;"
+         id="polygon128" />
+      <polygon
+         points="236.55,187.80 239.49,192.88 233.62,192.88 "
+         style="stroke-width: 0.52; stroke: #00CDCD; stroke-opacity: 0.85; fill: #00CDCD; fill-opacity: 0.85;"
+         id="polygon129" />
+      <polygon
+         points="89.64,169.83 92.57,174.91 86.70,174.91 "
+         style="stroke-width: 0.52; stroke: #00CDCD; stroke-opacity: 0.85; fill: #00CDCD; fill-opacity: 0.85;"
+         id="polygon130" />
+      <polygon
+         points="210.64,196.58 213.57,201.66 207.70,201.66 "
+         style="stroke-width: 0.52; stroke: #00CDCD; stroke-opacity: 0.85; fill: #00CDCD; fill-opacity: 0.85;"
+         id="polygon131" />
+      <polygon
+         points="154.14,158.84 157.08,163.92 151.21,163.92 "
+         style="stroke-width: 0.52; stroke: #00CDCD; stroke-opacity: 0.85; fill: #00CDCD; fill-opacity: 0.85;"
+         id="polygon132" />
+      <polygon
+         points="194.26,207.79 197.19,212.87 191.32,212.87 "
+         style="stroke-width: 0.52; stroke: #00CDCD; stroke-opacity: 0.85; fill: #00CDCD; fill-opacity: 0.85;"
+         id="polygon133" />
+      <polygon
+         points="186.15,206.70 189.08,211.78 183.21,211.78 "
+         style="stroke-width: 0.52; stroke: #00CDCD; stroke-opacity: 0.85; fill: #00CDCD; fill-opacity: 0.85;"
+         id="polygon134" />
+      <polygon
+         points="183.62,97.93 186.55,103.01 180.68,103.01 "
+         style="stroke-width: 0.52; stroke: #00CDCD; stroke-opacity: 0.85; fill: #00CDCD; fill-opacity: 0.85;"
+         id="polygon135" />
+      <polygon
+         points="256.44,176.39 259.38,181.48 253.51,181.48 "
+         style="stroke-width: 0.52; stroke: #00CDCD; stroke-opacity: 0.85; fill: #00CDCD; fill-opacity: 0.85;"
+         id="polygon136" />
+      <polygon
+         points="255.21,133.61 258.14,138.69 252.27,138.69 "
+         style="stroke-width: 0.52; stroke: #00CDCD; stroke-opacity: 0.85; fill: #00CDCD; fill-opacity: 0.85;"
+         id="polygon137" />
+      <polygon
+         points="256.22,210.95 259.15,216.03 253.28,216.03 "
+         style="stroke-width: 0.52; stroke: #00CDCD; stroke-opacity: 0.85; fill: #00CDCD; fill-opacity: 0.85;"
+         id="polygon138" />
+      <polygon
+         points="244.40,194.60 247.33,199.68 241.47,199.68 "
+         style="stroke-width: 0.52; stroke: #00CDCD; stroke-opacity: 0.85; fill: #00CDCD; fill-opacity: 0.85;"
+         id="polygon139" />
+      <polygon
+         points="194.27,143.65 197.21,148.73 191.34,148.73 "
+         style="stroke-width: 0.52; stroke: #00CDCD; stroke-opacity: 0.85; fill: #00CDCD; fill-opacity: 0.85;"
+         id="polygon140" />
+      <polygon
+         points="271.96,195.92 274.89,201.00 269.02,201.00 "
+         style="stroke-width: 0.52; stroke: #00CDCD; stroke-opacity: 0.85; fill: #00CDCD; fill-opacity: 0.85;"
+         id="polygon141" />
+      <polygon
+         points="193.13,190.76 196.06,195.84 190.19,195.84 "
+         style="stroke-width: 0.52; stroke: #00CDCD; stroke-opacity: 0.85; fill: #00CDCD; fill-opacity: 0.85;"
+         id="polygon142" />
+      <polygon
+         points="119.28,210.73 122.21,215.81 116.34,215.81 "
+         style="stroke-width: 0.52; stroke: #00CDCD; stroke-opacity: 0.85; fill: #00CDCD; fill-opacity: 0.85;"
+         id="polygon143" />
+      <polygon
+         points="153.72,176.69 156.66,181.77 150.79,181.77 "
+         style="stroke-width: 0.52; stroke: #00CDCD; stroke-opacity: 0.85; fill: #00CDCD; fill-opacity: 0.85;"
+         id="polygon144" />
+      <polygon
+         points="182.91,224.66 185.84,229.74 179.98,229.74 "
+         style="stroke-width: 0.52; stroke: #00CDCD; stroke-opacity: 0.85; fill: #00CDCD; fill-opacity: 0.85;"
+         id="polygon145" />
+      <polygon
+         points="209.18,190.56 212.12,195.65 206.25,195.65 "
+         style="stroke-width: 0.52; stroke: #00CDCD; stroke-opacity: 0.85; fill: #00CDCD; fill-opacity: 0.85;"
+         id="polygon146" />
+      <polygon
+         points="192.24,213.54 195.17,218.62 189.30,218.62 "
+         style="stroke-width: 0.52; stroke: #00CDCD; stroke-opacity: 0.85; fill: #00CDCD; fill-opacity: 0.85;"
+         id="polygon147" />
+      <polygon
+         points="163.63,190.54 166.56,195.62 160.70,195.62 "
+         style="stroke-width: 0.52; stroke: #00CDCD; stroke-opacity: 0.85; fill: #00CDCD; fill-opacity: 0.85;"
+         id="polygon148" />
+      <polygon
+         points="179.48,195.03 182.42,200.11 176.55,200.11 "
+         style="stroke-width: 0.52; stroke: #00CDCD; stroke-opacity: 0.85; fill: #00CDCD; fill-opacity: 0.85;"
+         id="polygon149" />
+      <polygon
+         points="209.04,201.75 211.98,206.84 206.11,206.84 "
+         style="stroke-width: 0.52; stroke: #00CDCD; stroke-opacity: 0.85; fill: #00CDCD; fill-opacity: 0.85;"
+         id="polygon150" />
+      <polygon
+         points="248.24,127.47 251.17,132.55 245.30,132.55 "
+         style="stroke-width: 0.52; stroke: #00CDCD; stroke-opacity: 0.85; fill: #00CDCD; fill-opacity: 0.85;"
+         id="polygon151" />
+      <polygon
+         points="321.62,149.01 324.55,154.09 318.68,154.09 "
+         style="stroke-width: 0.52; stroke: #00CDCD; stroke-opacity: 0.85; fill: #00CDCD; fill-opacity: 0.85;"
+         id="polygon152" />
+      <polygon
+         points="245.14,105.65 248.08,110.73 242.21,110.73 "
+         style="stroke-width: 0.52; stroke: #00CDCD; stroke-opacity: 0.85; fill: #00CDCD; fill-opacity: 0.85;"
+         id="polygon153" />
+      <polygon
+         points="183.82,106.68 186.75,111.76 180.88,111.76 "
+         style="stroke-width: 0.52; stroke: #00CDCD; stroke-opacity: 0.85; fill: #00CDCD; fill-opacity: 0.85;"
+         id="polygon154" />
+      <polygon
+         points="156.25,165.29 159.19,170.38 153.32,170.38 "
+         style="stroke-width: 0.52; stroke: #00CDCD; stroke-opacity: 0.85; fill: #00CDCD; fill-opacity: 0.85;"
+         id="polygon155" />
+      <polygon
+         points="98.78,206.07 101.71,211.15 95.85,211.15 "
+         style="stroke-width: 0.52; stroke: #00CDCD; stroke-opacity: 0.85; fill: #00CDCD; fill-opacity: 0.85;"
+         id="polygon156" />
+      <polygon
+         points="120.74,141.23 123.68,146.31 117.81,146.31 "
+         style="stroke-width: 0.52; stroke: #00CDCD; stroke-opacity: 0.85; fill: #00CDCD; fill-opacity: 0.85;"
+         id="polygon157" />
+      <polygon
+         points="154.30,185.89 157.23,190.98 151.36,190.98 "
+         style="stroke-width: 0.52; stroke: #00CDCD; stroke-opacity: 0.85; fill: #00CDCD; fill-opacity: 0.85;"
+         id="polygon158" />
+      <polygon
+         points="181.82,172.31 184.75,177.39 178.88,177.39 "
+         style="stroke-width: 0.52; stroke: #00CDCD; stroke-opacity: 0.85; fill: #00CDCD; fill-opacity: 0.85;"
+         id="polygon159" />
+      <polygon
+         points="187.69,223.03 190.62,228.11 184.75,228.11 "
+         style="stroke-width: 0.52; stroke: #00CDCD; stroke-opacity: 0.85; fill: #00CDCD; fill-opacity: 0.85;"
+         id="polygon160" />
+      <polygon
+         points="191.23,194.21 194.17,199.29 188.30,199.29 "
+         style="stroke-width: 0.52; stroke: #00CDCD; stroke-opacity: 0.85; fill: #00CDCD; fill-opacity: 0.85;"
+         id="polygon161" />
+      <polygon
+         points="104.04,118.30 106.97,123.38 101.10,123.38 "
+         style="stroke-width: 0.52; stroke: #00CDCD; stroke-opacity: 0.85; fill: #00CDCD; fill-opacity: 0.85;"
+         id="polygon162" />
+      <polygon
+         points="225.52,140.83 228.46,145.91 222.59,145.91 "
+         style="stroke-width: 0.52; stroke: #00CDCD; stroke-opacity: 0.85; fill: #00CDCD; fill-opacity: 0.85;"
+         id="polygon163" />
+      <polygon
+         points="233.44,82.07 236.37,87.16 230.51,87.16 "
+         style="stroke-width: 0.52; stroke: #00CDCD; stroke-opacity: 0.85; fill: #00CDCD; fill-opacity: 0.85;"
+         id="polygon164" />
+      <polygon
+         points="127.22,104.66 130.15,109.74 124.28,109.74 "
+         style="stroke-width: 0.52; stroke: #00CDCD; stroke-opacity: 0.85; fill: #00CDCD; fill-opacity: 0.85;"
+         id="polygon165" />
+      <circle
+         cx="203.03"
+         cy="182.33"
+         r="3.56"
+         style="stroke-width: 0.71; fill: #36648B;"
+         id="circle165" />
+      <polygon
+         points="193.47,171.29 198.26,179.59 188.69,179.59 "
+         style="stroke-width: 0.71; fill: #00CDCD;"
+         id="polygon166" />
+      <text
+         x="360.32001"
+         y="90.050003"
+         text-anchor="middle"
+         style="font-size:8px;font-family:Arial"
+         textLength="47.049999"
+         lengthAdjust="spacingAndGlyphs"
+         id="text166"
+         transform="translate(18.963883,-39.386526)">Stress: 0.184</text>
+    </g>
+    <g
+       clip-path="url(#cpMC4wMHw0MjUuMjB8MC4wMHwzMTEuODE=)"
+       id="g186">
+      <polyline
+         points="33.68,284.51 33.68,37.21 "
+         style="stroke-width: 0.75; stroke-linecap: square;"
+         id="polyline166" />
+      <text
+         x="30.10"
+         y="238.68"
+         text-anchor="end"
+         style="font-size: 8.00px; font-family: &quot;Arial&quot;;"
+         textLength="13.80px"
+         lengthAdjust="spacingAndGlyphs"
+         id="text167">-0.5</text>
+      <text
+         x="30.10"
+         y="182.44"
+         text-anchor="end"
+         style="font-size: 8.00px; font-family: &quot;Arial&quot;;"
+         textLength="11.12px"
+         lengthAdjust="spacingAndGlyphs"
+         id="text168">0.0</text>
+      <text
+         x="30.10"
+         y="126.21"
+         text-anchor="end"
+         style="font-size: 8.00px; font-family: &quot;Arial&quot;;"
+         textLength="11.12px"
+         lengthAdjust="spacingAndGlyphs"
+         id="text169">0.5</text>
+      <text
+         x="30.10"
+         y="69.98"
+         text-anchor="end"
+         style="font-size: 8.00px; font-family: &quot;Arial&quot;;"
+         textLength="11.12px"
+         lengthAdjust="spacingAndGlyphs"
+         id="text170">1.0</text>
+      <polyline
+         points="31.69,235.81 33.68,235.81 "
+         style="stroke-width: 0.75; stroke-linecap: butt;"
+         id="polyline170" />
+      <polyline
+         points="31.69,179.58 33.68,179.58 "
+         style="stroke-width: 0.75; stroke-linecap: butt;"
+         id="polyline171" />
+      <polyline
+         points="31.69,123.35 33.68,123.35 "
+         style="stroke-width: 0.75; stroke-linecap: butt;"
+         id="polyline172" />
+      <polyline
+         points="31.69,67.11 33.68,67.11 "
+         style="stroke-width: 0.75; stroke-linecap: butt;"
+         id="polyline173" />
+      <polyline
+         points="33.68,284.51 421.21,284.51 "
+         style="stroke-width: 0.75; stroke-linecap: square;"
+         id="polyline174" />
+      <polyline
+         points="78.99,286.50 78.99,284.51 "
+         style="stroke-width: 0.75; stroke-linecap: butt;"
+         id="polyline175" />
+      <polyline
+         points="198.25,286.50 198.25,284.51 "
+         style="stroke-width: 0.75; stroke-linecap: butt;"
+         id="polyline176" />
+      <polyline
+         points="317.52,286.50 317.52,284.51 "
+         style="stroke-width: 0.75; stroke-linecap: butt;"
+         id="polyline177" />
+      <text
+         x="78.99"
+         y="293.83"
+         text-anchor="middle"
+         style="font-size: 8.00px; font-family: &quot;Arial&quot;;"
+         textLength="7.12px"
+         lengthAdjust="spacingAndGlyphs"
+         id="text177">-1</text>
+      <text
+         x="198.25"
+         y="293.83"
+         text-anchor="middle"
+         style="font-size: 8.00px; font-family: &quot;Arial&quot;;"
+         textLength="4.45px"
+         lengthAdjust="spacingAndGlyphs"
+         id="text178">0</text>
+      <text
+         x="317.52"
+         y="293.83"
+         text-anchor="middle"
+         style="font-size: 8.00px; font-family: &quot;Arial&quot;;"
+         textLength="4.45px"
+         lengthAdjust="spacingAndGlyphs"
+         id="text179">1</text>
+      <text
+         x="227.45"
+         y="305.94"
+         text-anchor="middle"
+         style="font-size: 9.00px; font-weight: bold; font-family: &quot;Arial&quot;;"
+         textLength="31.50px"
+         lengthAdjust="spacingAndGlyphs"
+         id="text180">NMDS1</text>
+      <text
+         transform="translate(10.43,160.86) rotate(-90)"
+         text-anchor="middle"
+         style="font-size: 9.00px; font-weight: bold; font-family: &quot;Arial&quot;;"
+         textLength="31.50px"
+         lengthAdjust="spacingAndGlyphs"
+         id="text181">NMDS2</text>
+      <rect
+         x="165.75"
+         y="3.99"
+         width="123.39"
+         height="25.25"
+         style="stroke-width: 0.78; stroke: none; fill: #FFFFFF;"
+         id="rect181" />
+      <text
+         x="169.74"
+         y="19.83"
+         style="font-size: 9.00px; font-weight: bold; font-family: &quot;Arial&quot;;"
+         textLength="32.00px"
+         lengthAdjust="spacingAndGlyphs"
+         id="text182">Season</text>
+      <rect
+         x="205.72"
+         y="7.97"
+         width="17.28"
+         height="17.28"
+         style="stroke-width: 0.78; stroke: none; fill: #FFFFFF;"
+         id="rect182" />
+      <line
+         x1="207.45"
+         y1="16.61"
+         x2="221.27"
+         y2="16.61"
+         style="stroke-width: 0.53; stroke: #36648B; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line182" />
+      <rect
+         x="206.15"
+         y="8.40"
+         width="16.43"
+         height="16.43"
+         style="stroke-width: 0.64; stroke: #36648B; stroke-linecap: butt; stroke-linejoin: miter; fill: #36648B; fill-opacity: 0.20;"
+         id="rect183" />
+      <circle
+         cx="214.36"
+         cy="16.61"
+         r="2.18"
+         style="stroke-width: 0.52; stroke: #36648B; stroke-opacity: 0.85; fill: #36648B; fill-opacity: 0.85;"
+         id="circle183" />
+      <rect
+         x="251.44"
+         y="7.97"
+         width="17.28"
+         height="17.28"
+         style="stroke-width: 0.78; stroke: none; fill: #FFFFFF;"
+         id="rect184" />
+      <line
+         x1="253.17"
+         y1="16.61"
+         x2="266.99"
+         y2="16.61"
+         style="stroke-width: 0.53; stroke: #00CDCD; stroke-opacity: 0.60; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;"
+         id="line184" />
+      <rect
+         x="251.87"
+         y="8.40"
+         width="16.43"
+         height="16.43"
+         style="stroke-width: 0.64; stroke: #00CDCD; stroke-linecap: butt; stroke-linejoin: miter; fill: #00CDCD; fill-opacity: 0.20;"
+         id="rect185" />
+      <polygon
+         points="260.08,13.22 263.01,18.30 257.15,18.30 "
+         style="stroke-width: 0.52; stroke: #00CDCD; stroke-opacity: 0.85; fill: #00CDCD; fill-opacity: 0.85;"
+         id="polygon185" />
+      <text
+         x="226.99"
+         y="19.48"
+         style="font-size: 8.00px; font-family: &quot;Arial&quot;;"
+         textLength="20.47px"
+         lengthAdjust="spacingAndGlyphs"
+         id="text185">Rainy</text>
+      <text
+         x="272.71"
+         y="19.48"
+         style="font-size: 8.00px; font-family: &quot;Arial&quot;;"
+         textLength="12.45px"
+         lengthAdjust="spacingAndGlyphs"
+         id="text186">Dry</text>
+    </g>
+  </g>
+</svg>

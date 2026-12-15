@@ -10,6 +10,68 @@ library(vegan)
 library(ggforce)
 library(indicspecies)
 
+# Several packages (e.g. MASS, attached by multcomp when GLMM.R was run first in the same
+# R session) mask dplyr::select; this keeps the dplyr version.
+select <- dplyr::select
+
+# =============================================================================
+# FIGURE SETTINGS (edit here)
+# =============================================================================
+
+# Size of the figure, in mm (journal column widths: 84 single, 129 medium, 174 double)
+fig3_width <- 150;  fig3_height <- 110     # Fig. 3   NMDS
+
+# Text: family and sizes in points, as they print at final size
+font_family <- "Arial"     # any font installed on your computer
+text_pt     <- 8           # tick labels, legend, stress label
+title_pt    <- 9           # axis titles
+
+# Colours and marks
+season_colors  <- c(Rainy = "steelblue4", Dry = "cyan3")
+point_shapes   <- c(Rainy = 21, Dry = 24)   # 21 circle, 24 triangle
+site_size      <- 1.8      # site points
+centroid_size  <- 3        # season centroids
+ellipse_alpha  <- 0.2      # fill of the ellipses
+line_mm        <- 0.35     # width of axis lines
+
+# Output: one PNG and one SVG per figure
+fig_dir <- "figures"
+png_dpi <- 300
+
+# --- Style and helper functions ---------------------------------------------
+
+if (!font_family %in% systemfonts::system_fonts()$family) {
+  warning("Font '", font_family, "' is not installed; using the default sans font.", call. = FALSE)
+  font_family <- "sans"
+}
+
+pt_to_mm <- function(pt) pt / ggplot2::.pt      # ggplot text sizes are in mm
+
+theme_beetles <- theme_classic(base_family = font_family, base_size = text_pt) +
+  theme(
+    text             = element_text(family = font_family, colour = "black"),
+    axis.text        = element_text(colour = "black", size = text_pt),
+    axis.title       = element_text(colour = "black", size = title_pt, face = "bold"),
+    axis.title.y     = element_text(margin = margin(r = 4)),
+    axis.title.x     = element_text(margin = margin(t = 4)),
+    axis.line        = element_line(colour = "black", linewidth = line_mm),
+    axis.ticks       = element_line(colour = "black", linewidth = line_mm),
+    panel.grid.major = element_line(colour = "gray95", linewidth = 0.25, linetype = "dashed"),
+    panel.grid.minor = element_blank(),
+    legend.position  = "top",
+    legend.text      = element_text(size = text_pt),
+    legend.title     = element_text(size = title_pt, face = "bold")
+  )
+
+# Save a figure as PNG and SVG in fig_dir, at the given size (mm)
+save_fig <- function(plot, name, width, height) {
+  dir.create(fig_dir, showWarnings = FALSE, recursive = TRUE)
+  ggsave(file.path(fig_dir, paste0(name, ".png")), plot, width = width, height = height,
+         units = "mm", dpi = png_dpi, bg = "white", device = ragg::agg_png)
+  ggsave(file.path(fig_dir, paste0(name, ".svg")), plot, width = width, height = height,
+         units = "mm", bg = "white", device = svglite::svglite)
+}
+
 # -----------------------------------------------------------------------------
 # 1. Data
 # -----------------------------------------------------------------------------
@@ -90,27 +152,6 @@ gof <- goodness(nmds)
 cat("Mean goodness of fit:", round(mean(gof), 4), "\n")
 
 # -----------------------------------------------------------------------------
-# 6. Plot theme and colors
-# -----------------------------------------------------------------------------
-
-season_colors <- c(Rainy = "steelblue4", Dry = "cyan3")
-
-theme_beetles <- theme_classic(base_family = "serif", base_size = 16) +
-  theme(
-    axis.text        = element_text(color = "black", size = 14),
-    axis.title       = element_text(color = "black", size = 18, face = "bold"),
-    axis.title.y     = element_text(margin = margin(r = 10)),
-    axis.title.x     = element_text(margin = margin(t = 10)),
-    axis.line        = element_line(color = "black"),
-    panel.grid.major = element_line(color = "grey93", linewidth = 0.3,
-                                    linetype = "dashed"),
-    panel.grid.minor = element_blank(),
-    legend.text      = element_text(size = 14),
-    legend.title     = element_text(size = 16, face = "bold"),
-    legend.position  = "top"
-  )
-
-# -----------------------------------------------------------------------------
 # 7. NMDS plot
 # -----------------------------------------------------------------------------
 
@@ -150,31 +191,35 @@ plot_nmds <- ggplot(nmds_scores, aes(NMDS1, NMDS2,
                    xend = NMDS1_cen, yend = NMDS2_cen,
                    color = season),
                inherit.aes = FALSE,
-               linetype = "dashed", linewidth = 0.4, alpha = 0.6) +
+               linetype = "dashed", linewidth = 0.25, alpha = 0.6) +
   # Elipses de confianza
   geom_mark_ellipse(aes(x = NMDS1, y = NMDS2,
                         color = season, fill = season),
                     inherit.aes = FALSE,
-                    expand = 0, alpha = 0.2, linewidth = 0.5) +
+                    expand = 0, alpha = ellipse_alpha, linewidth = 0.3) +
   # Puntos de sitios
-  geom_point(size = 3.5, alpha = 0.85) +
+  geom_point(size = site_size, alpha = 0.85) +
   # Centroides
   geom_point(data = centroids,
              aes(NMDS1, NMDS2, fill = season, shape = season),
              inherit.aes = FALSE,
-             size = 5, color = "black", stroke = 0.8,
+             size = centroid_size, color = "black", stroke = 0.5,
              show.legend = FALSE) +
   # Anotación de stress
   annotate("text", x = stress_x, y = stress_y,
            label = paste("Stress:", round(nmds$stress, 3)),
-           size = 5, family = "serif") +
+           size = pt_to_mm(text_pt), family = font_family) +
   # Escalas
   scale_color_manual(name = "Season", values = season_colors) +
   scale_fill_manual(name  = "Season", values = season_colors) +
-  scale_shape_manual(name = "Season", values = c(Rainy = 21, Dry = 24)) +
+  scale_shape_manual(name = "Season", values = point_shapes) +
   # Etiquetas
+  # room so that the ellipses are not cut by the axes
+  scale_x_continuous(expand = expansion(mult = 0.10)) +
+  scale_y_continuous(expand = expansion(mult = c(0.12, 0.25))) +
   labs(x = "NMDS1", y = "NMDS2") +
-  theme_beetles
+  theme_beetles +
+  theme(legend.position = "top")
 
 # -----------------------------------------------------------------------------
 # 8. Indicator species analysis
@@ -203,8 +248,7 @@ print(indval_df)
 # 9. Export
 # -----------------------------------------------------------------------------
 
-ggsave("figures/NMDS.png", plot_nmds,
-       width = 10, height = 7, dpi = 600, bg = "white")
+save_fig(plot_nmds, "Fig3_NMDS", width = fig3_width, height = fig3_height)
 
 # =============================================================================
 # BETA DIVERSITY — Partición en recambio y anidamiento (Baselga 2010)

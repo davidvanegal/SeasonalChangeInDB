@@ -9,12 +9,131 @@ library(glmmTMB)
 library(emmeans)
 library(multcomp)
 library(DHARMa)
-library(ggpubr)
 library(patchwork)
-library(gtable)
-library(grid)
-library(gridExtra)
 library(openxlsx)
+
+# =============================================================================
+# FIGURE SETTINGS (edit here)
+# Everything that controls the look of the figures of this script is in this
+# block and in the helper functions below it.
+# =============================================================================
+
+# Size of each figure, in mm (journal column widths: 84 single, 129 medium, 174 double)
+fig2_width <- 174;  fig2_height <- 85     # Fig. 2   whole community
+fig4_width <- 174;  fig4_height <- 120    # Fig. 4   feeding guilds
+fig5_width <- 174;  fig5_height <- 120    # Fig. 5   body size
+figS_width <- 174;  figS_height <- 120    # Fig. S   functional groups (2 x 2 panels)
+
+# Text: family and sizes in points, as they print at final size
+font_family <- "Arial"     # any font installed on your computer
+text_pt     <- 8           # tick labels
+title_pt    <- 9           # axis titles
+tag_pt      <- 12          # panel letters (a, b, c ...)
+letter_pt   <- 9           # significance letters above the boxes
+
+# Colours and marks
+season_colors <- c(Rainy = "steelblue4", Dry = "cyan3")
+box_alpha     <- 0.7       # transparency of the boxes
+point_size    <- 0.9       # site points
+point_alpha   <- 0.5
+line_mm       <- 0.35      # width of axis and box lines
+
+# Write the group name (Tunneler, Dweller ...) above each panel of Figs. 4 and 5?
+show_group_titles <- FALSE
+
+# Output: one PNG and one SVG per figure
+fig_dir <- "figures"
+png_dpi <- 300
+
+# --- Style and helper functions ---------------------------------------------
+
+if (!font_family %in% systemfonts::system_fonts()$family) {
+  warning("Font '", font_family, "' is not installed; using the default sans font.", call. = FALSE)
+  font_family <- "sans"
+}
+
+pt_to_mm <- function(pt) pt / ggplot2::.pt      # ggplot text sizes are in mm
+
+theme_beetles <- theme_classic(base_family = font_family, base_size = text_pt) +
+  theme(
+    text             = element_text(family = font_family, colour = "black"),
+    axis.text        = element_text(colour = "black", size = text_pt),
+    axis.title       = element_text(colour = "black", size = title_pt, face = "bold"),
+    axis.title.y     = element_text(margin = margin(r = 4)),
+    axis.title.x     = element_text(margin = margin(t = 4)),
+    axis.line        = element_line(colour = "black", linewidth = line_mm),
+    axis.ticks       = element_line(colour = "black", linewidth = line_mm),
+    panel.grid.major = element_line(colour = "gray95", linewidth = 0.25, linetype = "dashed"),
+    panel.grid.minor = element_blank(),
+    legend.position  = "none",
+    strip.text       = element_text(size = text_pt + 1, face = "bold"),
+    strip.background = element_blank(),
+    plot.tag         = element_text(size = tag_pt, face = "bold"),
+    plot.tag.position = "topleft",
+    plot.title       = element_text(size = text_pt + 1, face = "bold", hjust = 0.5)
+  )
+
+# Save a figure as PNG and SVG in fig_dir, at the given size (mm)
+save_fig <- function(plot, name, width, height) {
+  dir.create(fig_dir, showWarnings = FALSE, recursive = TRUE)
+  ggsave(file.path(fig_dir, paste0(name, ".png")), plot, width = width, height = height,
+         units = "mm", dpi = png_dpi, bg = "white", device = ragg::agg_png)
+  ggsave(file.path(fig_dir, paste0(name, ".svg")), plot, width = width, height = height,
+         units = "mm", bg = "white", device = svglite::svglite)
+}
+
+# Text-only plot used as a shared axis title (angle = 90 for the y axis)
+lab_plot <- function(label, angle = 0) {
+  ggplot() +
+    annotate("text", x = 0, y = 0, label = label, angle = angle,
+             fontface = "bold", size = pt_to_mm(title_pt), family = font_family) +
+    theme_void()
+}
+
+# One boxplot panel: boxes + site points + significance letters.
+#   d   : data frame with columns season and y (one row per site)
+#   cld : data frame with columns season and .group (letters from emmeans/cld)
+box_panel <- function(d, cld, tag = NULL, ylab = NULL, title = NULL) {
+  yr   <- diff(range(d$y, na.rm = TRUE))
+  lett <- d |>
+    dplyr::group_by(season) |>
+    dplyr::summarise(y_pos = max(y, na.rm = TRUE) + 0.03 * yr, .groups = "drop") |>
+    dplyr::left_join(cld, by = "season") |>
+    dplyr::mutate(.group = trimws(.group))
+  
+  ggplot(d, aes(x = season, y = y, fill = season)) +
+    geom_boxplot(width = 0.6, outlier.shape = NA, alpha = box_alpha,
+                 linewidth = line_mm * 0.9) +
+    # height = 0: counts are integers, so points are only spread sideways
+    geom_point(position = position_jitter(width = 0.15, height = 0, seed = 1),
+               size = point_size, alpha = point_alpha, colour = "gray30", shape = 16) +
+    geom_text(data = lett, aes(x = season, y = y_pos, label = .group),
+              inherit.aes = FALSE, size = pt_to_mm(letter_pt), family = font_family,
+              vjust = 0) +
+    scale_fill_manual(values = season_colors) +
+    scale_y_continuous(labels = scales::label_comma(),
+                       expand = expansion(mult = c(0.03, 0.16))) +
+    expand_limits(y = 0) +
+    labs(tag = tag, title = title, x = NULL, y = ylab) +
+    theme_beetles
+}
+
+# Panels in ncol columns with a shared y-axis title on the left
+panel_block <- function(plots, ylab, ncol = length(plots)) {
+  wrap_plots(lab_plot(ylab, angle = 90), wrap_plots(plots, ncol = ncol),
+             widths = c(0.04, 1))
+}
+
+# Grid of panels: one row per response, panels aligned across rows, one
+# y-axis title per row on the left and a shared "Season" title below.
+#   top, bottom : lists of ggplots (same length) built with box_panel()
+grid_figure <- function(top, bottom, ylab_top, ylab_bottom, xlab = "Season") {
+  body  <- wrap_plots(c(top, bottom), ncol = length(top))
+  ylabs <- lab_plot(ylab_top, angle = 90) / lab_plot(ylab_bottom, angle = 90)
+  (wrap_plots(ylabs, body, widths = c(0.04, 1)) / lab_plot(xlab)) +
+    plot_layout(heights = c(1, 0.05))
+}
+
 
 # -----------------------------------------------------------------------------
 # 1. Data
@@ -78,25 +197,6 @@ supp_data <- raw |>
   complete(season, site, FunctGroup = fg_groups,
            fill = list(abundance_fg = 0)) |>
   mutate(FunctGroup = factor(FunctGroup, levels = fg_groups))
-
-# -----------------------------------------------------------------------------
-# 2. Plot theme
-# -----------------------------------------------------------------------------
-
-season_colors <- c(Rainy = "steelblue4", Dry = "cyan3")
-
-theme_beetles <- theme_classic(base_family = "serif", base_size = 16) +
-  theme(
-    axis.text        = element_text(color = "black", size = 14),
-    axis.title       = element_text(color = "black", size = 18, face = "bold"),
-    axis.title.y     = element_text(margin = margin(r = 10)),
-    axis.title.x     = element_text(margin = margin(t = 10)),
-    axis.line        = element_line(color = "black"),
-    panel.grid.major = element_line(color = "gray95", linetype = "dashed"),
-    panel.grid.minor = element_blank(),
-    legend.position  = "none",
-    strip.text       = element_text(size = 14, face = "bold", family = "serif")
-  )
 
 # -----------------------------------------------------------------------------
 # 3. Helper functions
@@ -305,307 +405,223 @@ save_dharma <- function(result, filename, data = NULL, group_var = NULL) {
 
 # -----------------------------------------------------------------------------
 # 6. Figures
+# Sizes, fonts and colours are set in FIGURE SETTINGS at the top of this
+# script. Each figure is built from single panels (box_panel) and saved as
+# PNG and SVG with save_fig().
 # -----------------------------------------------------------------------------
 
 cat("\n\n========== Saving figures ==========\n\n")
 
-# --- make_l1_plot(): simple boxplot for whole-community responses ---
-make_l1_plot <- function(data, yvar, result, ylab, panel_label = NULL) {
-  cld_df   <- result$cld_season |> dplyr::select(season, .group)
-  letter_y <- data |>
-    group_by(season) |>
-    summarise(y_pos = max(.data[[yvar]], na.rm = TRUE) * 1.10, .groups = "drop") |>
-    left_join(cld_df, by = "season")
-  
-  p <- ggplot(data, aes(x = season, y = .data[[yvar]], fill = season)) +
-    geom_boxplot(width = 0.6, outlier.shape = NA, alpha = 0.7) +
-    geom_jitter(width = 0.15, size = 1.8, alpha = 0.5, color = "gray30") +
-    geom_text(data = letter_y, aes(x = season, y = y_pos, label = .group),
-              inherit.aes = FALSE, size = 8, family = "serif") +
-    scale_fill_manual(values = season_colors) +
-    scale_y_continuous(ylab) +
-    theme_beetles +
-    theme(axis.title.x = element_blank())
-  
-  if (!is.null(panel_label))
-    p <- p + annotate("text", x = -Inf, y = Inf, label = panel_label,
-                      hjust = -0.5, vjust = 1.5, size = 8,
-                      family = "serif", fontface = "bold")
-  p
-}
-
-# --- make_facet_plot(): faceted boxplot for grouped responses ---
-make_facet_plot <- function(data, response, group_var, result,
-                            ylab, strip_labels = NULL, panel_label = NULL) {
-  grp_lvls <- levels(data[[group_var]])
-  
-  cld_df <- result$cld_season |>
+# One panel per group for a grouped response (returns a list of ggplots).
+#   tags   : panel letters
+#   titles : write the group name above each panel
+group_panels <- function(data, yvar, group_var, result, tags,
+                         titles = show_group_titles, labels = NULL) {
+  lvls <- levels(data[[group_var]])
+  cld  <- result$cld_season |>
     dplyr::rename(grp = !!group_var) |>
     dplyr::select(grp, season, .group)
-  
-  letter_pos <- data |>
-    dplyr::rename(grp = !!group_var, yv = !!response) |>
-    group_by(grp, season) |>
-    summarise(y_pos = max(yv, na.rm = TRUE) * 1.10, .groups = "drop") |>
-    left_join(cld_df, by = c("grp", "season")) |>
-    mutate(grp = factor(grp, levels = grp_lvls))
-  
-  data_p <- data |>
-    dplyr::rename(grp = !!group_var, yv = !!response) |>
-    mutate(grp = factor(grp, levels = grp_lvls))
-  
-  lbl <- if (!is.null(strip_labels))
-    labeller(grp = strip_labels) else label_value
-  
-  p <- ggplot(data_p, aes(x = season, y = yv, fill = season)) +
-    geom_boxplot(width = 0.6, outlier.shape = NA, alpha = 0.7) +
-    geom_jitter(width = 0.15, size = 1.6, alpha = 0.45, color = "gray30") +
-    geom_text(data = letter_pos,
-              aes(x = season, y = y_pos, label = .group),
-              inherit.aes = FALSE, size = 8, family = "serif") +
-    scale_fill_manual(values = season_colors) +
-    scale_y_continuous(NULL) +
-    facet_wrap(~ grp, scales = "free_y", labeller = lbl) +
-    theme_beetles +
-    theme(axis.title.x = element_blank(),
-          strip.text   = element_blank())
-  
-  if (!is.null(panel_label))
-    p <- p + annotate("text", x = -Inf, y = Inf, label = panel_label,
-                      hjust = -0.5, vjust = 1.5, size = 8,
-                      family = "serif", fontface = "bold")
-  
-  annotate_figure(p,
-                  left   = text_grob(ylab, rot = 90, face = "bold",
-                                     size = 18, family = "serif"),
-                  bottom = text_grob("Season", face = "bold", size = 18, family = "serif"))
+  lapply(seq_along(lvls), function(i) {
+    d  <- data |>
+      dplyr::filter(.data[[group_var]] == lvls[i]) |>
+      dplyr::transmute(season, y = .data[[yvar]])
+    cl <- cld |> dplyr::filter(grp == lvls[i]) |> dplyr::select(season, .group)
+    ttl <- if (titles) { if (is.null(labels)) lvls[i] else labels[[lvls[i]]] } else NULL
+    box_panel(d, cl, tag = tags[i], title = ttl)
+  })
 }
 
-guild_labels <- c(Tunneler = "Tunneler", Dweller = "Dweller", Roller = "Roller")
-bs_labels    <- c(Small = "Small", Medium = "Medium", Large = "Large")
-fg_labels    <- c(CS = "Tunneler small (CS)", CL = "Tunneler large (CL)",
-                  RS = "Roller small (RS)",   RM = "Roller medium (RM)")
+# --- Fig. 2: whole community (abundance + richness) ---
+p_abund <- box_panel(dplyr::transmute(l1_data, season, y = abundance),
+                     res_l1_abund$cld_season, tag = "a", ylab = "Number of individuals")
+p_rich  <- box_panel(dplyr::transmute(l1_data, season, y = richness),
+                     res_l1_rich$cld_season,  tag = "b", ylab = "Species richness")
 
-# --- Figure 1: whole community (abundance + richness side by side) ---
-p_abund <- make_l1_plot(l1_data, "abundance", res_l1_abund,
-                        "Number of individuals", "a")
-p_rich  <- make_l1_plot(l1_data, "richness",  res_l1_rich,
-                        "Species richness", "b")
+fig2 <- ((p_abund | p_rich) / lab_plot("Season")) + plot_layout(heights = c(1, 0.07))
+save_fig(fig2, "Fig2_community", width = fig2_width, height = fig2_height)
 
-fig_l1 <- ggarrange(p_abund, p_rich, ncol = 2, align = "hv") |>
-  annotate_figure(bottom = text_grob("Season", face = "bold",
-                                     size = 18, family = "serif"))
+# --- Fig. 4: feeding guilds (a-c abundance, d-f richness) ---
+fig4 <- grid_figure(
+  group_panels(l2_data, "abundance_g", "guild", res_l2_abund, tags = c("a", "b", "c")),
+  group_panels(l2_data, "richness_g",  "guild", res_l2_rich,  tags = c("d", "e", "f")),
+  ylab_top = "Number of individuals", ylab_bottom = "Species richness")
+save_fig(fig4, "Fig4_guilds", width = fig4_width, height = fig4_height)
 
-ggsave("figures/community.svg", fig_l1,
-       width = 10, height = 7, dpi = 600, bg = "white")
+# --- Fig. 5: body size (a-c abundance, d-f richness) ---
+fig5 <- grid_figure(
+  group_panels(l3_data, "abundance_b", "BodySize", res_l3_abund, tags = c("a", "b", "c")),
+  group_panels(l3_data, "richness_b",  "BodySize", res_l3_rich,  tags = c("d", "e", "f")),
+  ylab_top = "Number of individuals", ylab_bottom = "Species richness")
+save_fig(fig5, "Fig5_bodySize", width = fig5_width, height = fig5_height)
 
-# --- Figures 2 & 3: combined panels using patchwork for proper alignment ---
-# make_facet_plot() returns an annotate_figure object which cannot be aligned
-# by ggarrange. We extract the raw ggplot, combine with patchwork, then add
-# shared axis labels manually via annotate_figure on the final combined object.
+# --- Supplementary: functional groups (abundance), group names always shown ---
+fg_labels <- c(CS = "Tunneler small", CL = "Tunneler large",
+               RS = "Roller small",   RM = "Roller medium")
 
-make_facet_gg <- function(data, response, group_var, result,
-                          strip_labels = NULL, panel_label = NULL) {
-  grp_lvls <- levels(data[[group_var]])
-  
-  cld_df <- result$cld_season |>
-    dplyr::rename(grp = !!group_var) |>
-    dplyr::select(grp, season, .group)
-  
-  letter_pos <- data |>
-    dplyr::rename(grp = !!group_var, yv = !!response) |>
-    group_by(grp, season) |>
-    summarise(y_pos = max(yv, na.rm = TRUE) * 1.10, .groups = "drop") |>
-    left_join(cld_df, by = c("grp", "season")) |>
-    mutate(grp = factor(grp, levels = grp_lvls))
-  
-  data_p <- data |>
-    dplyr::rename(grp = !!group_var, yv = !!response) |>
-    mutate(grp = factor(grp, levels = grp_lvls))
-  
-  lbl <- if (!is.null(strip_labels))
-    labeller(grp = strip_labels) else label_value
-  
-  p <- ggplot(data_p, aes(x = season, y = yv, fill = season)) +
-    geom_boxplot(width = 0.6, outlier.shape = NA, alpha = 0.7) +
-    geom_jitter(width = 0.15, size = 1.6, alpha = 0.45, color = "gray30") +
-    geom_text(data = letter_pos,
-              aes(x = season, y = y_pos, label = .group),
-              inherit.aes = FALSE, size = 8, family = "serif") +
-    scale_fill_manual(values = season_colors) +
-    scale_y_continuous() +
-    facet_wrap(~ grp, scales = "free_y", labeller = lbl) +
-    theme_beetles +
-    theme(axis.title.x = element_blank(),
-          axis.title.y = element_blank(),
-          strip.text   = element_blank())
-  
-  if (!is.null(panel_label))
-    p <- p + annotate("text", x = -Inf, y = Inf, label = panel_label,
-                      hjust = -0.5, vjust = 1.5, size = 8,
-                      family = "serif", fontface = "bold")
-  p
-}
+panels_supp <- group_panels(supp_data, "abundance_fg", "FunctGroup", res_supp,
+                            tags = c("a", "b", "c", "d"),
+                            titles = TRUE, labels = fg_labels)
 
-# --- Figure 2: guild abundance + richness stacked ---
-# Use gtable to force identical y-axis widths across stacked faceted plots.
-# This is the only reliable method when facets have free_y scales with
-# labels of different character widths.
-
-library(gtable)
-library(grid)
-
-align_facet_plots <- function(top_plot, bottom_plot,
-                              ylab_top, ylab_bottom,
-                              filename, width = 14, height = 12) {
-  
-  p_top <- top_plot +
-    theme(axis.title.x = element_blank())
-  
-  p_bot <- bottom_plot +
-    theme(axis.title.x = element_text(face = "bold", size = 18,
-                                      family = "serif", margin = margin(t = 10)))
-  
-  g_top <- ggplotGrob(p_top)
-  g_bot <- ggplotGrob(p_bot)
-  
-  # Equalise left-side widths for perfect vertical alignment
-  max_widths    <- unit.pmax(g_top$widths, g_bot$widths)
-  g_top$widths  <- max_widths
-  g_bot$widths  <- max_widths
-  
-  # Y-axis row labels as rotated text grobs
-  lbl_top <- grid::textGrob(ylab_top,
-                            rot = 90, gp = grid::gpar(
-                              fontface = "bold", fontsize = 18,
-                              fontfamily = "serif"))
-  lbl_bot <- grid::textGrob(ylab_bottom,
-                            rot = 90, gp = grid::gpar(
-                              fontface = "bold", fontsize = 18,
-                              fontfamily = "serif"))
-  
-  combined <- gridExtra::arrangeGrob(
-    lbl_top, g_top,
-    lbl_bot, g_bot,
-    ncol    = 2,
-    widths  = unit.c(unit(1.5, "cm"), unit(1, "npc") - unit(1.5, "cm"))
-  )
-  
-  ggsave(filename, combined, width = width, height = height,
-         dpi = 600, bg = "white")
-}
-
-gg_l2_abund <- make_facet_gg(l2_data, "abundance_g", "guild",
-                             res_l2_abund, guild_labels)
-gg_l2_rich  <- make_facet_gg(l2_data, "richness_g",  "guild",
-                             res_l2_rich,  guild_labels)
-
-align_facet_plots(gg_l2_abund, gg_l2_rich,
-                  ylab_top    = "Number of individuals",
-                  ylab_bottom = "Species richness",
-                  filename    = "GLMM/Guild.svg",
-                  width = 14, height = 12)
-
-# --- Figure 3: body size abundance + richness stacked ---
-gg_l3_abund <- make_facet_gg(l3_data, "abundance_b", "BodySize",
-                             res_l3_abund, bs_labels)
-gg_l3_rich  <- make_facet_gg(l3_data, "richness_b",  "BodySize",
-                             res_l3_rich,  bs_labels)
-
-align_facet_plots(gg_l3_abund, gg_l3_rich,
-                  ylab_top    = "Number of individuals",
-                  ylab_bottom = "Species richness",
-                  filename    = "figures/bodySize.svg",
-                  width = 14, height = 12)
-
-# --- Figure S1: supplementary functional groups ---
-fig_supp <- make_facet_plot(supp_data, "abundance_fg", "FunctGroup",
-                            res_supp, "Number of individuals", fg_labels)
-
-ggsave("figures/functGroups.png", fig_supp,
-       width = 14, height = 8, dpi = 600, bg = "white")
-
+# 2 x 2 panels, one shared y-axis title and one shared "Season" title
+fig_supp <- (panel_block(panels_supp, ylab = "Number of individuals", ncol = 2) /
+               lab_plot("Season")) + plot_layout(heights = c(1, 0.05))
+save_fig(fig_supp, "FigS_functGroups", width = figS_width, height = figS_height)
 cat("  All figures saved.\n")
 
 # -----------------------------------------------------------------------------
-# 7. Export results to Excel
+# 7. Export results to Excel (5 tabs)
 # -----------------------------------------------------------------------------
 
 cat("\n\n========== Exporting results ==========\n\n")
 
-wb <- createWorkbook()
+# One entry per fitted model: result object, analysis, response
+model_list <- list(
+  list(res_l1_abund, "Whole assemblage",                    "Abundance"),
+  list(res_l1_rich,  "Whole assemblage",                    "Richness"),
+  list(res_l2_abund, "Food relocation strategy",            "Abundance"),
+  list(res_l2_rich,  "Food relocation strategy",            "Richness"),
+  list(res_l3_abund, "Body size",                           "Abundance"),
+  list(res_l3_rich,  "Body size",                           "Richness"),
+  list(res_supp,     "Functional groups (supplementary)",   "Abundance")
+)
 
-add_sheet <- function(wb, name, df) {
+# Name the grouping column "group" in any emmeans / pairs table
+# (whole-assemblage models have no groups: "All")
+std_group <- function(df, result) {
+  df <- as.data.frame(df)
+  if (is.null(result$group_var)) df$group <- "All"
+  else names(df)[names(df) == result$group_var] <- "group"
+  df$group <- as.character(df$group)
+  df
+}
+
+# --- Summary: one row per model ---
+model_summary <- function(result, analysis, response) {
+  gv  <- result$group_var
+  d1i <- result$d1_int
+  d1a <- result$d1_add
+  int_row <- if (!is.null(d1i)) paste0("season:", gv) else NULL
+  vc  <- as.numeric(VarCorr(result$model)$cond$site)
+  
+  data.frame(
+    analysis              = analysis,
+    response              = response,
+    family                = family(result$model)$family,
+    zero_inflation        = ifelse(result$zi_used, "yes", "no"),
+    final_model           = paste(result$final_preds, "+ (1|site)"),
+    interaction_retained  = if (is.null(gv)) NA else ifelse(result$keep_int, "yes", "no"),
+    interaction_chisq     = if (is.null(d1i)) NA_real_ else d1i[int_row, "LRT"],
+    interaction_df        = if (is.null(d1i)) NA_real_ else d1i[int_row, "Df"],
+    p_interaction         = if (is.null(d1i)) NA_real_ else d1i[int_row, "Pr(>Chi)"],
+    p_season_additive     = if (is.null(d1a)) NA_real_ else d1a["season", "Pr(>Chi)"],
+    p_group_additive      = if (is.null(d1a)) NA_real_ else d1a[gv, "Pr(>Chi)"],
+    dispersion_ratio      = result$disp$ratio,
+    p_DHARMa_dispersion   = result$disp$dharma_pval,
+    diagnostic            = result$disp$verdict,
+    site_variance         = vc,
+    site_sd               = sqrt(vc),
+    n_obs                 = nobs(result$model)
+  )
+}
+
+# --- Season effect: means per season, Rainy/Dry ratio, letters ---
+season_effect <- function(result, analysis, response) {
+  emm <- std_group(result$emm_season, result) |>
+    rename_with(~ "mean", any_of(c("response", "rate"))) |>   # NB -> response, Poisson -> rate
+    mutate(season = as.character(season))
+  cld <- std_group(result$cld_season, result) |>
+    transmute(group, season = as.character(season), letter = .group)
+  ph  <- std_group(result$pairs_season, result)
+  stopifnot(all(ph$contrast == "Rainy / Dry"))
+  
+  emm |>
+    left_join(cld, by = c("group", "season")) |>
+    pivot_wider(id_cols = group, names_from = season,
+                values_from = c(mean, asymp.LCL, asymp.UCL, letter)) |>
+    left_join(ph, by = "group") |>
+    mutate(
+      # Wald 95% CI of the ratio (delta-method SE on the log scale)
+      ratio_LCL = ratio * exp(-1.96 * SE / ratio),
+      ratio_UCL = ratio * exp( 1.96 * SE / ratio)
+    ) |>
+    transmute(
+      analysis = analysis, response = response, group,
+      season_term = if (is.null(result$group_var)) "main effect"
+      else if (result$keep_int) "group-specific (interaction)"
+      else "common to all groups (additive)",
+      mean_Rainy = mean_Rainy, LCL_Rainy = asymp.LCL_Rainy, UCL_Rainy = asymp.UCL_Rainy,
+      mean_Dry   = mean_Dry,   LCL_Dry   = asymp.LCL_Dry,   UCL_Dry   = asymp.UCL_Dry,
+      ratio_Rainy_over_Dry = ratio, ratio_LCL, ratio_UCL,
+      z = z.ratio, p = p.value,
+      letter_Rainy, letter_Dry
+    )
+}
+
+# --- Group effect: contrasts among groups within each season ---
+group_effect <- function(result, analysis, response) {
+  if (is.null(result$pairs_group)) return(NULL)
+  as.data.frame(result$pairs_group) |>
+    transmute(analysis = analysis, response = response,
+              season = as.character(season), contrast = as.character(contrast),
+              ratio, SE, z = z.ratio, p = p.value)   # Tukey-adjusted p
+}
+
+# --- Coefficients: fixed effects of the conditional model (log scale) ---
+coef_table <- function(result, analysis, response) {
+  as.data.frame(summary(result$model)$coefficients$cond) |>
+    rownames_to_column("term") |>
+    transmute(analysis = analysis, response = response, term,
+              estimate = Estimate, SE = `Std. Error`,
+              z = `z value`, p = `Pr(>|z|)`)
+}
+
+tab_summary <- map_dfr(model_list, \(m) model_summary(m[[1]], m[[2]], m[[3]]))
+tab_season  <- map_dfr(model_list, \(m) season_effect(m[[1]], m[[2]], m[[3]]))
+tab_group   <- map_dfr(model_list, \(m) group_effect(m[[1]],  m[[2]], m[[3]]))
+tab_coef    <- map_dfr(model_list, \(m) coef_table(m[[1]],    m[[2]], m[[3]]))
+
+# --- Data: site-level data of all models in one long table ---
+tab_data <- bind_rows(
+  l1_data |> transmute(analysis = "Whole assemblage", season, site,
+                       group = "All", abundance, richness),
+  l2_data |> transmute(analysis = "Food relocation strategy", season, site,
+                       group = as.character(guild),
+                       abundance = abundance_g, richness = richness_g),
+  l3_data |> transmute(analysis = "Body size", season, site,
+                       group = as.character(BodySize),
+                       abundance = abundance_b, richness = richness_b),
+  supp_data |> transmute(analysis = "Functional groups (supplementary)", season, site,
+                         group = as.character(FunctGroup),
+                         abundance = abundance_fg, richness = NA_real_)
+) |> mutate(season = as.character(season))
+
+# --- Write the workbook ---
+header_style <- createStyle(textDecoration = "bold", fgFill = "#D9E2F3",
+                            border = "bottom", wrapText = TRUE, valign = "center")
+p_style      <- createStyle(numFmt = '[<0.001]"<0.001";0.000')   # p-values: <0.001 or 3 decimals
+
+add_tab <- function(wb, name, df, digits = 3) {
+  df  <- as.data.frame(df)
+  num <- vapply(df, is.numeric, logical(1))
+  pc  <- grepl("^p(_|$)", names(df))                 # p-value columns keep full precision
+  df[num & !pc] <- lapply(df[num & !pc], round, digits)
+  
   addWorksheet(wb, name)
-  writeDataTable(wb, name, as.data.frame(df), tableStyle = "TableStyleMedium9")
-  setColWidths(wb, name, cols = 1:ncol(df), widths = "auto")
+  writeData(wb, name, df, headerStyle = header_style)
+  if (any(pc)) addStyle(wb, name, p_style, rows = 2:(nrow(df) + 1),
+                        cols = which(pc), gridExpand = TRUE, stack = TRUE)
+  freezePane(wb, name, firstRow = TRUE)
+  addFilter(wb, name, rows = 1, cols = seq_len(ncol(df)))
+  setColWidths(wb, name, cols = seq_len(ncol(df)), widths = "auto")
 }
 
-export_result <- function(wb, result, prefix) {
-  
-  # Dispersion + model summary
-  add_sheet(wb, paste0(prefix, "_Disp"), data.frame(
-    model_type    = result$model_type,
-    formula       = paste(result$final_preds, "+ (1|site)"),
-    pearson_ratio = result$disp$ratio,
-    dharma_stat   = result$disp$dharma_stat,
-    dharma_pval   = result$disp$dharma_pval,
-    verdict       = result$disp$verdict,
-    zi_applied    = result$zi_used,
-    zi_pvalue     = round(result$zi_pval, 4)
-  ))
-  
-  # Coefficients
-  coef_tbl <- summary(result$model)$coefficients$cond
-  add_sheet(wb, paste0(prefix, "_Coef"),
-            as.data.frame(coef_tbl) |>
-              rownames_to_column("term") |>
-              mutate(model_type = result$model_type, .before = 1))
-  
-  # drop1
-  if (!is.null(result$d1_int))
-    add_sheet(wb, paste0(prefix, "_Drop1int"),
-              broom::tidy(result$d1_int) |> mutate(model = "interaction"))
-  if (!is.null(result$d1_add))
-    add_sheet(wb, paste0(prefix, "_Drop1add"),
-              broom::tidy(result$d1_add) |> mutate(model = "additive"))
-  
-  # EMMs and pairwise
-  add_sheet(wb, paste0(prefix, "_EMMseas"), as.data.frame(result$emm_season))
-  if (!is.null(result$emm_group))
-    add_sheet(wb, paste0(prefix, "_EMMgrp"), as.data.frame(result$emm_group))
-  
-  add_sheet(wb, paste0(prefix, "_PHseas"), result$pairs_season)
-  if (!is.null(result$pairs_group))
-    add_sheet(wb, paste0(prefix, "_PHgrp"), result$pairs_group)
-  
-  # CLD
-  add_sheet(wb, paste0(prefix, "_CLDseas"), result$cld_season)
-  if (!is.null(result$cld_group))
-    add_sheet(wb, paste0(prefix, "_CLDgrp"), result$cld_group)
-  
-  # Random effects
-  vc <- VarCorr(result$model)
-  s2 <- as.numeric(vc$cond$site)
-  add_sheet(wb, paste0(prefix, "_RE"), data.frame(
-    model_type         = result$model_type,
-    var_site_intercept = round(s2, 4),
-    sd_site_intercept  = round(sqrt(s2), 4)
-  ))
-}
+wb <- createWorkbook()
+add_tab(wb, "Summary",       tab_summary)
+add_tab(wb, "Season_effect", tab_season)
+add_tab(wb, "Group_effect",  tab_group)
+add_tab(wb, "Coefficients",  tab_coef)
+add_tab(wb, "Data",          tab_data)
 
-export_result(wb, res_l1_abund, "L1ab")
-export_result(wb, res_l1_rich,  "L1ri")
-export_result(wb, res_l2_abund, "L2ab")
-export_result(wb, res_l2_rich,  "L2ri")
-export_result(wb, res_l3_abund, "L3ab")
-export_result(wb, res_l3_rich,  "L3ri")
-export_result(wb, res_supp,     "SUab")
-
-# Raw data sheets
-add_sheet(wb, "Data_L1",   l1_data)
-add_sheet(wb, "Data_L2",   l2_data)
-add_sheet(wb, "Data_L3",   l3_data)
-add_sheet(wb, "Data_Supp", supp_data)
-
+dir.create("results", showWarnings = FALSE)
 saveWorkbook(wb, "results/GLMSeasonalResults.xlsx", overwrite = TRUE)
+cat("Saved results/GLMSeasonalResults.xlsx\n")
